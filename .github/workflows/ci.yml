@@ -1,0 +1,106 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: types, lint, structure, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: typecheck
+        run: pnpm -r --if-present run typecheck
+      - name: biome
+        run: pnpm exec biome ci .
+      - name: structure-lint
+        run: node tools/structure-lint/structure-lint.mjs
+      - name: harness-lint
+        run: node tools/harness-lint/harness-lint.mjs
+      - name: unit tests
+        # The api suite needs Postgres and Redis and runs in its own job.
+        run: pnpm -r --filter '!@zuesly/api' --if-present run test
+
+  api:
+    name: api integration tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: zuesly
+          POSTGRES_PASSWORD: zuesly
+          POSTGRES_DB: zuesly
+        ports: ["5544:5432"]
+        options: >-
+          --health-cmd "pg_isready -U zuesly" --health-interval 2s --health-timeout 2s --health-retries 30
+      redis:
+        image: redis:7-alpine
+        ports: ["6390:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 2s --health-timeout 2s --health-retries 30
+    env:
+      NODE_ENV: test
+      ZUESLY_MODEL: mock
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: migrate
+        run: pnpm --filter @zuesly/api run db:migrate
+      - name: integration tests
+        run: pnpm --filter @zuesly/api run test
+      - name: the migrations match the schema
+        run: |
+          pnpm --filter @zuesly/api run db:generate
+          test -z "$(git status --porcelain -- apps/api/drizzle)"
+
+  web-build:
+    name: web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @zuesly/web run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+  commits:
+    name: commit messages
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node tools/commit-lint/commit-lint.mjs "origin/${{ github.base_ref }}..${{ github.event.pull_request.head.sha }}"
+      - name: pull request body
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s' "$PR_BODY" | node tools/pr-body-check/pr-body-check.mjs -

@@ -1,0 +1,33 @@
+name: harness
+on:
+  pull_request:
+    paths:
+      - ".claude/**"
+      - "tools/**"
+      - ".githooks/**"
+      - "CLAUDE.md"
+      - ".github/workflows/harness.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".claude/**"
+      - "tools/**"
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    name: hook tests, tool tests, harness-lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # Zero dependencies by design: these run with no install step.
+      - run: node --test "tools/**/*.test.mjs" ".claude/hooks/*.test.mjs"
+      - run: node tools/harness-lint/harness-lint.mjs
+      - run: node tools/adr/adr.mjs check
+      - name: git hooks are executable
+        run: test -x .githooks/pre-commit && test -x .githooks/commit-msg
