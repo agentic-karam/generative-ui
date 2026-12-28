@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#111827">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4b5563"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="980" height="520" fill="#ffffff"/>
+
+  <text x="24" y="34" font-size="16" font-weight="600">Where a data chunk ends up</text>
+  <text x="24" y="54" fill="#4b5563">The same writer sends both kinds. The transient flag and the id decide what the client keeps.</text>
+
+  <!-- column headers -->
+  <text x="24" y="92" font-size="12" font-weight="600" fill="#4b5563" letter-spacing="0.6">SERVER WRITES (run-agent.ts)</text>
+  <text x="416" y="92" font-size="12" font-weight="600" fill="#4b5563" letter-spacing="0.6">CLIENT RECEIVES</text>
+  <text x="700" y="92" font-size="12" font-weight="600" fill="#4b5563" letter-spacing="0.6">RESULT</text>
+
+  <!-- row 1: transient -->
+  <rect x="24" y="106" width="330" height="92" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="40" y="130" font-weight="600">Transient part</text>
+  <text x="40" y="154" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">type: 'data-agent-phase'</text>
+  <text x="40" y="174" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">data: { phase }, transient: true</text>
+
+  <rect x="416" y="120" width="220" height="64" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="432" y="146" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">onData(part)</text>
+  <text x="432" y="168" fill="#4b5563">called once per chunk</text>
+
+  <rect x="700" y="106" width="256" height="92" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="716" y="130" font-weight="600">Not kept</text>
+  <text x="716" y="152" fill="#4b5563">Never in message.parts.</text>
+  <text x="716" y="172" fill="#4b5563">Not in the stored message.</text>
+
+  <line x1="354" y1="152" x2="408" y2="152" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <line x1="636" y1="152" x2="692" y2="152" stroke="#4b5563" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- row 2: persistent with id -->
+  <rect x="24" y="228" width="330" height="112" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="40" y="252" font-weight="600">Persistent part with an id</text>
+  <text x="40" y="276" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">type: 'data-file-change'</text>
+  <text x="40" y="296" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">id: 'file:index.html'</text>
+  <text x="40" y="316" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">data: { path, op, bytes }</text>
+
+  <rect x="416" y="228" width="220" height="48" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="432" y="257" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">onData(part)</text>
+
+  <rect x="416" y="292" width="220" height="48" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="432" y="321" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">message.parts</text>
+
+  <rect x="700" y="228" width="256" height="112" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="716" y="252" font-weight="600">Kept, one part per id</text>
+  <text x="716" y="274" fill="#4b5563">A later chunk with the same</text>
+  <text x="716" y="294" fill="#4b5563">type and id replaces the part.</text>
+  <text x="716" y="316" fill="#4b5563">Stored by onEnd with the message.</text>
+
+  <line x1="354" y1="252" x2="408" y2="252" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <line x1="354" y1="316" x2="408" y2="316" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <line x1="636" y1="316" x2="692" y2="316" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+  <!-- row 3: metadata -->
+  <rect x="24" y="370" width="330" height="112" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="40" y="394" font-weight="600">Message metadata</text>
+  <text x="40" y="418" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">start      { runId, model, startedAt }</text>
+  <text x="40" y="438" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">message-metadata { firstTokenAt }</text>
+  <text x="40" y="458" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">finish     { finishedAt, steps, ... }</text>
+
+  <rect x="416" y="394" width="220" height="64" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="432" y="420" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">message.metadata</text>
+  <text x="432" y="442" fill="#4b5563">each chunk is merged in</text>
+
+  <rect x="700" y="370" width="256" height="112" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="716" y="394" font-weight="600">Kept, one object per message</text>
+  <text x="716" y="416" fill="#4b5563">Fields accumulate; none is</text>
+  <text x="716" y="436" fill="#4b5563">required at any point.</text>
+  <text x="716" y="458" fill="#4b5563">Stored by onEnd with the message.</text>
+
+  <line x1="354" y1="426" x2="408" y2="426" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="636" y1="426" x2="692" y2="426" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="24" y="508" font-size="12" fill="#4b5563">All three are chunks on the wire, so all three are in the recorded run log, transient ones included.</text>
+</svg>

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+# Two branches that each add a memory line merge without a conflict; harness-lint checks the result.
+.claude/memory/MEMORY.md merge=union
+
+pnpm-lock.yaml linguist-generated=true -diff
+apps/api/drizzle/meta/** linguist-generated=true
+*.png binary
+*.svg text

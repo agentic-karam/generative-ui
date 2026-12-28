@@ -1,0 +1,35 @@
+{
+  "name": "zuesly",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:migrate": "pnpm --filter @zuesly/api db:migrate",
+    "infra:up": "docker compose up -d postgres redis",
+    "infra:down": "docker compose down",
+    "stack:up": "docker compose --profile app up --build -d",
+    "stack:down": "docker compose --profile app down",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "structure": "node tools/structure-lint/structure-lint.mjs",
+    "harness": "node tools/harness-lint/harness-lint.mjs",
+    "test:harness": "node --test \"tools/**/*.test.mjs\" \".claude/hooks/*.test.mjs\"",
+    "doctor": "node tools/doctor/doctor.mjs",
+    "adr": "node tools/adr/adr.mjs",
+    "setup": "node tools/setup-hooks.mjs",
+    "check": "pnpm lint && pnpm structure && pnpm typecheck && pnpm test"
+  },
+  "volta": {
+    "node": "24.22.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12"
+  }
+}

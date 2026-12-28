@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="640" fill="#ffffff"/>
+  <text x="32" y="38" font-size="18" font-weight="600" fill="#0f172a">One response body, two consumers</text>
+  <text x="32" y="60" fill="#64748b">The chat transport tees the SSE body. useChat renders it; a worker turns the same bytes into the inspector's rows.</text>
+
+  <!-- lanes -->
+  <rect x="24" y="84" width="1072" height="150" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="40" y="108" font-weight="600" fill="#334155">Network</text>
+  <rect x="24" y="250" width="1072" height="210" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="40" y="274" font-weight="600" fill="#334155">Main thread</text>
+  <rect x="24" y="476" width="1072" height="140" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="40" y="500" font-weight="600" fill="#3730a3">Web worker (sse.worker.ts)</text>
+
+  <!-- network -->
+  <rect x="60" y="126" width="230" height="84" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="175" y="156" text-anchor="middle" font-weight="600" fill="#0f172a">POST /api/chat</text>
+  <text x="175" y="176" text-anchor="middle" fill="#64748b">text/event-stream</text>
+  <text x="175" y="194" text-anchor="middle" fill="#64748b">data: {chunk}\n\n …</text>
+
+  <rect x="400" y="126" width="270" height="84" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="535" y="156" text-anchor="middle" font-weight="600" fill="#0f172a">recordingFetch</text>
+  <text x="535" y="176" text-anchor="middle" fill="#64748b">response.body.tee()</text>
+  <text x="535" y="194" text-anchor="middle" fill="#64748b">chat-transport.ts</text>
+  <line x1="290" y1="168" x2="396" y2="168" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="343" y="160" text-anchor="middle" fill="#64748b" font-size="12">bytes</text>
+
+  <!-- main thread: chat branch -->
+  <rect x="60" y="296" width="210" height="64" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="165" y="322" text-anchor="middle" font-weight="600" fill="#0f172a">useChat</text>
+  <text x="165" y="342" text-anchor="middle" fill="#64748b">chunks → message.parts</text>
+
+  <rect x="310" y="296" width="210" height="64" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="415" y="322" text-anchor="middle" font-weight="600" fill="#0f172a">MessagePart switch</text>
+  <text x="415" y="342" text-anchor="middle" fill="#64748b">part.type → component</text>
+
+  <rect x="60" y="384" width="210" height="56" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="165" y="408" text-anchor="middle" font-weight="600" fill="#0f172a">onData</text>
+  <text x="165" y="426" text-anchor="middle" fill="#64748b">transient parts only</text>
+
+  <rect x="310" y="384" width="210" height="56" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="415" y="408" text-anchor="middle" font-weight="600" fill="#0f172a">Phase · preview reload</text>
+  <text x="415" y="426" text-anchor="middle" fill="#64748b">never stored in the message</text>
+
+  <path d="M470 210 C 470 250, 165 250, 165 292" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="318" y="226" text-anchor="middle" fill="#64748b" font-size="12">branch 1, untouched</text>
+  <line x1="270" y1="328" x2="306" y2="328" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="288" y="318" text-anchor="middle" fill="#64748b" font-size="11">50ms</text>
+  <line x1="165" y1="360" x2="165" y2="380" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="270" y1="412" x2="306" y2="412" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- main thread: inspector branch -->
+  <rect x="620" y="296" width="210" height="64" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="725" y="322" text-anchor="middle" font-weight="600" fill="#0f172a">inspectorStore</text>
+  <text x="725" y="342" text-anchor="middle" fill="#64748b">apply ops once per frame</text>
+
+  <rect x="866" y="296" width="200" height="64" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="966" y="322" text-anchor="middle" font-weight="600" fill="#0f172a">Virtualised event list</text>
+  <text x="966" y="342" text-anchor="middle" fill="#64748b">rows in view only</text>
+  <line x1="830" y1="328" x2="862" y2="328" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="770" y="380" width="296" height="66" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <text x="918" y="402" text-anchor="middle" fill="#334155">Rows are patched in place.</text>
+  <text x="918" y="420" text-anchor="middle" fill="#64748b">A version counter is the React snapshot,</text>
+  <text x="918" y="436" text-anchor="middle" fill="#64748b">so a long run is never copied.</text>
+
+  <!-- worker -->
+  <rect x="330" y="520" width="200" height="72" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="430" y="548" text-anchor="middle" font-weight="600" fill="#0f172a">SSE parser</text>
+  <text x="430" y="568" text-anchor="middle" fill="#64748b">bytes → frames → JSON</text>
+
+  <rect x="580" y="520" width="200" height="72" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="680" y="548" text-anchor="middle" font-weight="600" fill="#0f172a">Folder</text>
+  <text x="680" y="568" text-anchor="middle" fill="#64748b">deltas of one part → 1 row</text>
+
+  <rect x="830" y="520" width="230" height="72" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="945" y="548" text-anchor="middle" font-weight="600" fill="#0f172a">Patch batch, every 48ms</text>
+  <text x="945" y="568" text-anchor="middle" fill="#64748b">{op:'add'} · {op:'grow'}</text>
+
+  <path d="M600 210 C 600 380, 560 420, 440 516" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrowAccent)"/>
+  <text x="566" y="262" text-anchor="end" fill="#4f46e5" font-size="12">branch 2: ArrayBuffers,</text>
+  <text x="566" y="278" text-anchor="end" fill="#4f46e5" font-size="12">transferred, not copied</text>
+  <line x1="530" y1="556" x2="576" y2="556" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrowAccent)"/>
+  <line x1="780" y1="556" x2="826" y2="556" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrowAccent)"/>
+  <path d="M945 520 C 945 478, 690 500, 690 364" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrowAccent)"/>
+  <text x="956" y="508" fill="#4f46e5" font-size="12">postMessage(ops)</text>
+</svg>

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1218 730" role="img" aria-labelledby="t d">
+  <title id="t">Zuesly data model</title>
+  <desc id="d">Entity relationship diagram of the Postgres tables. Orgs own apps. Apps own threads, access entries, roadmap items, working-tree files and versions. Threads own messages and runs. Working-tree files and version manifests point at content-addressed blobs.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker>
+  </defs>
+  <style>
+    text{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;fill:#111827;font-size:13px}
+    .t{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:13.5px;font-weight:700}
+    .s{fill:#4b5563}
+    .m{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12.5px}
+    .ln{stroke:#4b5563;stroke-width:1.5;fill:none}
+    .dash{stroke-dasharray:5 4}
+  </style>
+  <rect width="1218" height="730" fill="#ffffff"/>
+  <rect x="24" y="40" width="210" height="98" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <path d="M25 70V49a8 8 0 0 1 8-8H225a8 8 0 0 1 8 8V70z" fill="#f3f4f6"/>
+  <line x1="24" y1="70" x2="234" y2="70" stroke="#d1d5db" stroke-width="1"/>
+  <text class="t" x="36" y="61">users</text>
+  <text class="m" x="36" y="92">id  pk</text>
+  <text class="m" x="36" y="110">email  unique</text>
+  <text class="m" x="36" y="128">name</text>
+  <rect x="264" y="40" width="210" height="116" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <path d="M265 70V49a8 8 0 0 1 8-8H465a8 8 0 0 1 8 8V70z" fill="#f3f4f6"/>
+  <line x1="264" y1="70" x2="474" y2="70" stroke="#d1d5db" stroke-width="1"/>
+  <text class="t" x="276" y="61">org_members</text>
+  <text class="m" x="276" y="92">org_id  fk</text>
+  <text class="m" x="276" y="110">user_id  fk</text>
+  <text class="m" x="276" y="128">role</text>
+  <text class="m" x="276" y="146">pk (org_id, user_id)</text>
+  <rect x="504" y="40" width="210" height="98" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <path d="M505 70V49a8 8 0 0 1 8-8H705a8 8 0 0 1 8 8V70z" fill="#f3f4f6"/>
+  <line x1="504" y1="70" x2="714" y2="70" stroke="#d1d5db" stroke-width="1"/>
+  <text class="t" x="516" y="61">orgs</text>
+  <text class="m" x="516" y="92">id  pk</text>
+  <text class="m" x="516" y="110">slug  unique</text>
+  <text class="m" x="516" y="128">name</text>
+  <rect x="744" y="40" width="210" height="152" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <path d="M745 70V49a8 8 0 0 1 8-8H945a8 8 0 0 1 8 8V70z" fill="#f3f4f6"/>
+  <line x1="744" y1="70" x2="954" y2="70" stroke="#d1d5db" stroke-width="1"/>
+  <text class="t" x="756" y="61">roadmap_items</text>
+  <text class="m" x="756" y="92">id  pk</text>
+  <text class="m" x="756" y="110">app_id  fk</text>
+  <text class="m" x="756" y="128">title, description</text>
+  <text class="m" x="756" y="146">status</text>
+  <text class="m" x="756" y="164">position</text>
+  <text class="m" x="756" y="182">source  agent | owner</text>
+  <rect x="264" y="240" width="210" height="152" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <path d="M265 270V249a8 8 0 0 1 8-8H465a8 8 0 0 1 8 8V270z" fill="#f3f4f6"/>
+  <line x1="264" y1="270" x2="474" y2="270" stroke="#d1d5db" stroke-width="1"/>
+  <text class="t" x="276" y="261">app_access</text>
+  <text class="m" x="276" y="292">id  pk</text>
+  <text class="m" x="276" y="310">app_id  fk</text>
+  <text class="m" x="276" y="328">email</text>
+  <text class="m" x="276" y="346">role</text>
+  <text class="m" x="276" y="364">status  active | invited</text>
+  <text class="m" x="276" y="382">unique (app_id, email)</text>
+  <rect x="504" y="240" width="210" height="152" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+  <path d="M505 270V249a8 8 0 0 1 8-8H705a8 8 0 0 1 8 8V270z" fill="#f3f4f6"/>
+  <line x1="504" y1="270" x2="714" y2="270" stroke="#d1d5db" stroke-width="1"/>
+  <text class="t" x="516" y="261">apps</text>
+  <text class="m" x="516" y="292">id  pk</text>
+  <text class="m" x="516" y="310">org_id  fk</text>
+  <text class="m" x="516" y="328">slug, name, description</text>
+  <text class="m" x="516" y="346">head_version</text>
+  <text class="m" x="516" y="364">created_by  fk users</text>
+  <text class="m" x="516" y="382">unique (org_id, slug)</text>
+  <rect x="744" y="240" width="210" height="134" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+  <path d="M745 270V249a8 8 0 0 1 8-8H945a8 8 0 0 1 8 8V270z" fill="#eef2ff"/>
+  <line x1="744" y1="270" x2="954" y2="270" stroke="#4f46e5" stroke-width="1"/>
+  <text class="t" x="756" y="261">threads</text>
+  <text class="m" x="756" y="292">id  pk</text>
+  <text class="m" x="756" y="310">app_id  fk</text>
+  <text class="m" x="756" y="328">title</text>
+  <text class="m" x="756" y="346">active_run_id  nullable</text>
+  <text class="m" x="756" y="364">created_by  fk users</text>
+  <rect x="984" y="240" width="210" height="152" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+  <path d="M985 270V249a8 8 0 0 1 8-8H1185a8 8 0 0 1 8 8V270z" fill="#eef2ff"/>
+  <line x1="984" y1="270" x2="1194" y2="270" stroke="#4f46e5" stroke-width="1"/>
+  <text class="t" x="996" y="261">messages</text>
+  <text class="m" x="996" y="292">id  pk</text>
+  <text class="m" x="996" y="310">thread_id  fk</text>
+  <text class="m" x="996" y="328">seq  bigserial</text>
+  <text class="m" x="996" y="346">role</text>
+  <text class="m" x="996" y="364">parts  json</text>
+  <text class="m" x="996" y="382">metadata  json</text>
+  <rect x="24" y="500" width="210" height="170" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <path d="M25 530V509a8 8 0 0 1 8-8H225a8 8 0 0 1 8 8V530z" fill="#dcfce7"/>
+  <line x1="24" y1="530" x2="234" y2="530" stroke="#16a34a" stroke-width="1"/>
+  <text class="t" x="36" y="521">versions</text>
+  <text class="m" x="36" y="552">id  pk</text>
+  <text class="m" x="36" y="570">app_id  fk</text>
+  <text class="m" x="36" y="588">number</text>
+  <text class="m" x="36" y="606">label, kind</text>
+  <text class="m" x="36" y="624">manifest  json</text>
+  <text class="m" x="36" y="642">created_by  fk users</text>
+  <text class="m" x="36" y="660">unique (app_id, number)</text>
+  <rect x="264" y="500" width="210" height="98" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <path d="M265 530V509a8 8 0 0 1 8-8H465a8 8 0 0 1 8 8V530z" fill="#dcfce7"/>
+  <line x1="264" y1="530" x2="474" y2="530" stroke="#16a34a" stroke-width="1"/>
+  <text class="t" x="276" y="521">blobs</text>
+  <text class="m" x="276" y="552">hash  pk (sha256)</text>
+  <text class="m" x="276" y="570">content  text</text>
+  <text class="m" x="276" y="588">bytes</text>
+  <rect x="504" y="500" width="210" height="134" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <path d="M505 530V509a8 8 0 0 1 8-8H705a8 8 0 0 1 8 8V530z" fill="#dcfce7"/>
+  <line x1="504" y1="530" x2="714" y2="530" stroke="#16a34a" stroke-width="1"/>
+  <text class="t" x="516" y="521">app_files</text>
+  <text class="m" x="516" y="552">app_id  fk</text>
+  <text class="m" x="516" y="570">path</text>
+  <text class="m" x="516" y="588">hash  fk</text>
+  <text class="m" x="516" y="606">bytes</text>
+  <text class="m" x="516" y="624">pk (app_id, path)</text>
+  <rect x="744" y="500" width="210" height="188" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+  <path d="M745 530V509a8 8 0 0 1 8-8H945a8 8 0 0 1 8 8V530z" fill="#eef2ff"/>
+  <line x1="744" y1="530" x2="954" y2="530" stroke="#4f46e5" stroke-width="1"/>
+  <text class="t" x="756" y="521">runs</text>
+  <text class="m" x="756" y="552">id  pk</text>
+  <text class="m" x="756" y="570">thread_id  fk</text>
+  <text class="m" x="756" y="588">status</text>
+  <text class="m" x="756" y="606">model</text>
+  <text class="m" x="756" y="624">chunk_count</text>
+  <text class="m" x="756" y="642">chunks  json</text>
+  <text class="m" x="756" y="660">error</text>
+  <text class="m" x="756" y="678">started_at, finished_at</text>
+  <path class="ln" d="M264 88H238" marker-end="url(#a)"/>
+  <path class="ln" d="M474 88H500" marker-end="url(#a)"/>
+  <path class="ln" d="M609 240V142" marker-end="url(#a)"/>
+  <path class="ln" d="M474 300H500" marker-end="url(#a)"/>
+  <path class="ln" d="M744 300H718" marker-end="url(#a)"/>
+  <path class="ln" d="M984 300H958" marker-end="url(#a)"/>
+  <path class="ln" d="M849 500V378" marker-end="url(#a)"/>
+  <path class="ln" d="M609 500V396" marker-end="url(#a)"/>
+  <path class="ln" d="M504 560H478" marker-end="url(#a)"/>
+  <path class="ln dash" d="M234 560H260" marker-end="url(#a)"/>
+  <path class="ln" d="M849 192V218H669V236" marker-end="url(#a)"/>
+  <path class="ln" d="M129 500V470H549V396" marker-end="url(#a)"/>
+  <text x="984" y="514" font-weight="600" font-size="14">Legend</text>
+  <path class="ln" d="M984 538H1028" marker-end="url(#a)"/>
+  <text class="s" x="1038" y="542">foreign key, points</text>
+  <text class="s" x="1038" y="559">at the parent row</text>
+  <path class="ln dash" d="M984 584H1028" marker-end="url(#a)"/>
+  <text class="s" x="1038" y="588">hash inside a json</text>
+  <text class="s" x="1038" y="605">manifest, no constraint</text>
+  <rect x="984" y="624" width="16" height="16" rx="3" fill="#eef2ff" stroke="#4f46e5"/>
+  <text class="s" x="1010" y="637">chat and run log</text>
+  <rect x="984" y="650" width="16" height="16" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="s" x="1010" y="663">file storage</text>
+  <rect x="984" y="676" width="16" height="16" rx="3" fill="#f3f4f6" stroke="#d1d5db"/>
+  <text class="s" x="1010" y="689">accounts and app</text>
+</svg>

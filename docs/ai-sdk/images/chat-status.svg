@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t d">
+<title id="t">The useChat status machine</title>
+<desc id="d">Four states: ready, submitted, streaming and error, with the calls and stream events that move between them.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker>
+<marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker>
+</defs>
+<rect width="1000" height="600" fill="#ffffff"/>
+<text x="40" y="38" font-size="18" font-weight="600" fill="#111827">useChat status</text>
+<text x="200" y="38" font-size="13" fill="#4b5563">ChatStatus = 'submitted' | 'streaming' | 'ready' | 'error'</text>
+
+<!-- edges -->
+<!-- ready -> submitted -->
+<path d="M 200 248 C 215 170, 300 140, 408 138" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#ai)"/>
+<text x="130" y="86" font-size="13" font-weight="600" fill="#3730a3">sendMessage() · regenerate()</text>
+<text x="130" y="104" font-size="13" fill="#4b5563">sendAutomaticallyWhen → true</text>
+<text x="130" y="122" font-size="13" fill="#4b5563">resume found a live run</text>
+
+<!-- submitted -> ready (stop) -->
+<path d="M 430 164 C 380 220, 320 250, 248 268" fill="none" stroke="#4b5563" stroke-width="1.75" marker-end="url(#a)"/>
+<text x="352" y="252" font-size="13" fill="#4b5563">stop()</text>
+
+<!-- submitted -> streaming -->
+<path d="M 592 130 C 700 130, 800 160, 824 246" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#ai)"/>
+<text x="700" y="122" font-size="13" font-weight="600" fill="#3730a3">first chunk applied</text>
+<text x="700" y="140" font-size="13" fill="#4b5563">to the message</text>
+
+<!-- streaming -> ready -->
+<line x1="752" y1="290" x2="250" y2="290" stroke="#16a34a" stroke-width="2" marker-end="url(#ag)"/>
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker></defs>
+<text x="640" y="282" font-size="13" font-weight="600" fill="#166534" text-anchor="middle">stream ends · stop()</text>
+
+<!-- submitted -> error -->
+<line x1="500" y1="164" x2="500" y2="416" stroke="#4b5563" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="512" y="352" font-size="13" fill="#4b5563">request fails</text>
+<text x="512" y="370" font-size="13" fill="#4b5563">or is refused</text>
+
+<!-- streaming -> error -->
+<path d="M 824 324 C 800 400, 700 450, 592 452" fill="none" stroke="#4b5563" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="770" y="424" font-size="13" fill="#4b5563">error chunk</text>
+<text x="770" y="442" font-size="13" fill="#4b5563">connection drops</text>
+
+<!-- error -> ready -->
+<path d="M 408 452 C 300 450, 200 410, 178 324" fill="none" stroke="#4b5563" stroke-width="1.75" marker-end="url(#a)"/>
+<text x="168" y="424" font-size="13" fill="#4b5563">clearError()</text>
+
+<!-- resume self loop on ready -->
+<path d="M 100 264 C 30 250, 30 330, 100 316" fill="none" stroke="#4b5563" stroke-width="1.75" marker-end="url(#a)"/>
+<text x="40" y="216" font-size="13" fill="#4b5563">mount with resume:</text>
+<text x="40" y="234" font-size="13" fill="#4b5563">GET answers 204</text>
+
+<!-- nodes -->
+<rect x="100" y="256" width="150" height="68" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="175" y="286" font-size="14.5" font-weight="600" fill="#166534" text-anchor="middle">ready</text>
+<text x="175" y="306" font-size="13" fill="#4b5563" text-anchor="middle">idle, input enabled</text>
+
+<rect x="408" y="96" width="184" height="68" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="500" y="126" font-size="14.5" font-weight="600" fill="#92400e" text-anchor="middle">submitted</text>
+<text x="500" y="146" font-size="13" fill="#4b5563" text-anchor="middle">request sent, no chunk yet</text>
+
+<rect x="752" y="256" width="150" height="68" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="827" y="286" font-size="14.5" font-weight="600" fill="#3730a3" text-anchor="middle">streaming</text>
+<text x="827" y="306" font-size="13" fill="#4b5563" text-anchor="middle">chunks arriving</text>
+
+<rect x="408" y="418" width="184" height="68" rx="12" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="500" y="448" font-size="14.5" font-weight="600" fill="#111827" text-anchor="middle">error</text>
+<text x="500" y="468" font-size="13" fill="#4b5563" text-anchor="middle">error holds the Error</text>
+
+<!-- notes -->
+<line x1="40" y1="524" x2="960" y2="524" stroke="#d1d5db"/>
+<text x="40" y="548" font-size="13" fill="#4b5563">From error, sendMessage() and regenerate() go to submitted like they do from ready.</text>
+<text x="40" y="570" font-size="13" fill="#4b5563">In Zuesly, stop() only closes the response; the run ends when POST /api/chat/:threadId/stop reaches the server.</text>
+</svg>

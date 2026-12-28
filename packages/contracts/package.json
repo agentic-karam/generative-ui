@@ -1,0 +1,22 @@
+{
+  "name": "@zuesly/contracts",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ai": "^7.1.21",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  },
+  "volta": {
+    "extends": "../../package.json"
+  }
+}

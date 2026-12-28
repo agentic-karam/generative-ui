@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t d">
+<title id="t">States of a tool part</title>
+<desc id="d">A tool part moves from input-streaming to input-available, then to output-available, output-error or, through the approval states, output-denied.</desc>
+<defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker>
+<marker id="i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker>
+</defs>
+<rect width="1140" height="600" fill="#ffffff"/>
+<text x="40" y="38" font-size="18" font-weight="600" fill="#111827">States of a tool part</text>
+<text x="40" y="60" font-size="13" fill="#4b5563">part.type is tool-&lt;name&gt;; part.state is one of the seven boxes</text>
+
+<!-- N1 -> N2 -->
+<line x1="210" y1="260" x2="328" y2="260" stroke="#4b5563" stroke-width="1.75" marker-end="url(#g)"/>
+<text x="268" y="232" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" text-anchor="middle">tool-input-</text>
+<text x="268" y="248" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" text-anchor="middle">available</text>
+
+<!-- N2 -> N3 -->
+<line x1="415" y1="236" x2="478" y2="148" stroke="#4b5563" stroke-width="1.75" marker-end="url(#g)"/>
+<text x="424" y="186" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" text-anchor="end">tool-approval-request</text>
+<text x="412" y="204" font-size="13" fill="#4b5563" text-anchor="end">deleteFile in Zuesly</text>
+
+<!-- N3 -> N4 -->
+<line x1="590" y1="120" x2="668" y2="120" stroke="#4f46e5" stroke-width="2" marker-end="url(#i)"/>
+<text x="630" y="84" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#3730a3" text-anchor="middle">addToolApprovalResponse()</text>
+
+<!-- N4 -> T1 -->
+<line x1="860" y1="120" x2="928" y2="120" stroke="#4b5563" stroke-width="1.75" marker-end="url(#g)"/>
+<text x="1015" y="72" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" text-anchor="middle">tool-output-denied</text>
+<text x="1015" y="88" font-size="13" fill="#4b5563" text-anchor="middle">approved: false</text>
+
+<!-- N4 -> T2 -->
+<path d="M 765 144 C 790 210, 860 240, 928 252" fill="none" stroke="#4b5563" stroke-width="1.75" marker-end="url(#g)"/>
+<text x="770" y="186" font-size="13" fill="#4b5563" text-anchor="end">approved: true,</text>
+<text x="784" y="204" font-size="13" fill="#4b5563" text-anchor="end">execute runs on the next request</text>
+
+<!-- N2 -> T2 -->
+<line x1="500" y1="264" x2="928" y2="264" stroke="#4b5563" stroke-width="1.75" marker-end="url(#g)"/>
+<text x="690" y="254" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" text-anchor="middle">tool-output-available</text>
+<text x="690" y="284" font-size="13" fill="#4b5563" text-anchor="middle">server execute() returned</text>
+<text x="690" y="302" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#3730a3" text-anchor="middle">or addToolOutput() in the browser</text>
+
+<!-- N2 -> T3 -->
+<path d="M 415 284 C 440 400, 700 400, 928 400" fill="none" stroke="#4b5563" stroke-width="1.75" marker-end="url(#g)"/>
+<text x="600" y="424" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827">tool-output-error</text>
+<text x="600" y="442" font-size="13" fill="#4b5563">execute threw, or the client reported an error</text>
+
+<!-- N1 -> T3 dashed -->
+<path d="M 125 284 C 125 520, 880 520, 1005 426" fill="none" stroke="#4b5563" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="250" y="500" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827">tool-input-error</text>
+<text x="250" y="518" font-size="13" fill="#4b5563">the model’s input was not valid for the tool</text>
+
+<!-- nodes -->
+<rect x="40" y="236" width="170" height="48" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="125" y="265" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#111827" text-anchor="middle">input-streaming</text>
+<text x="125" y="224" font-size="13" fill="#4b5563" text-anchor="middle">input is a DeepPartial</text>
+
+<rect x="330" y="236" width="170" height="48" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="415" y="265" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#111827" text-anchor="middle">input-available</text>
+
+<rect x="400" y="96" width="190" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="495" y="125" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#92400e" text-anchor="middle">approval-requested</text>
+
+<rect x="670" y="96" width="190" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="765" y="125" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#92400e" text-anchor="middle">approval-responded</text>
+
+<rect x="930" y="96" width="170" height="48" rx="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="1015" y="125" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#111827" text-anchor="middle">output-denied</text>
+
+<rect x="930" y="236" width="170" height="48" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="1015" y="265" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#166534" text-anchor="middle">output-available</text>
+
+<rect x="930" y="376" width="170" height="48" rx="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="1015" y="405" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#111827" text-anchor="middle">output-error</text>
+
+<!-- legend -->
+<line x1="40" y1="548" x2="1100" y2="548" stroke="#d1d5db"/>
+<line x1="40" y1="572" x2="80" y2="572" stroke="#4b5563" stroke-width="1.75" marker-end="url(#g)"/>
+<text x="90" y="576" font-size="13" fill="#4b5563">a chunk on the stream moved the part (chunk name in monospace)</text>
+<line x1="600" y1="572" x2="640" y2="572" stroke="#4f46e5" stroke-width="2" marker-end="url(#i)"/>
+<text x="650" y="576" font-size="13" fill="#4b5563">a call in the browser moved it; the server sees it next request</text>
+</svg>

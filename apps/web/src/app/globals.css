@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/utilities.css";
+@source "../../node_modules/streamdown/dist/*.js";
+
+/* `dark:` follows the chosen theme, and the system setting when none is chosen. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Glass needs colour behind it to refract: four soft washes, fixed so panels scroll over them. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(46rem 34rem at 4% -4%, var(--wash-indigo), transparent 70%),
+      radial-gradient(40rem 32rem at 102% 8%, var(--wash-peach), transparent 70%),
+      radial-gradient(50rem 34rem at 58% 110%, var(--wash-teal), transparent 70%),
+      radial-gradient(34rem 28rem at -4% 96%, var(--wash-pink), transparent 70%);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* TipTap renders the placeholder through an attribute on the empty first paragraph. */
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--muted-foreground);
+}
+
+.tiptap {
+  outline: none;
+}
+
+.tiptap p {
+  margin: 0;
+}
+
+.code-view pre {
+  /* biome-ignore lint/complexity/noImportantStyles: shiki sets the background inline */
+  background: transparent !important;
+  font-family: var(--font-mono);
+}
+
+/* Shiki emits both themes as variables on each token; the active scheme picks one. */
+.code-view .shiki,
+.code-view .shiki span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    /* biome-ignore lint/complexity/noImportantStyles: must beat every component rule */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: must beat every component rule */
+    transition-duration: 0.01ms !important;
+  }
+}

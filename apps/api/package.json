@@ -1,0 +1,41 @@
+{
+  "name": "@zuesly/api",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "esbuild src/server.ts src/db/migrate.ts --bundle --platform=node --format=esm --target=node24 --packages=external --alias:@zuesly/contracts=../../packages/contracts/src/index.ts --outdir=dist --sourcemap",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.129",
+    "@ai-sdk/openai": "^4.0.145",
+    "@ai-sdk/provider": "^4.0.43",
+    "@hono/node-server": "^2.2.0",
+    "@zuesly/contracts": "workspace:*",
+    "ai": "^7.1.21",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.6",
+    "ioredis": "^6.2.0",
+    "parse5": "^8.1.1",
+    "pino": "^10.4.0",
+    "postgres": "^4.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "volta": {
+    "extends": "../../package.json"
+  }
+}

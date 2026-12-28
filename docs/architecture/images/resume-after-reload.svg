@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 800" role="img" aria-labelledby="t d">
+  <title id="t">Resuming a run after the tab reloads</title>
+  <desc id="d">The first response tails the run. The tab reloads and that tail stops, but the producer keeps appending to Redis. The reloaded page fetches the thread, then calls the resume endpoint, which replays the stream from the first entry and then follows it live.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker>
+    <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker>
+  </defs>
+  <style>
+    text{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;fill:#111827;font-size:13px}
+    .t{font-size:14px;font-weight:600}
+    .s{fill:#4b5563}
+    .m{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12.5px}
+    .hd{fill:#f9fafb;stroke:#d1d5db;stroke-width:1.5}
+    .hda{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.5}
+    .life{stroke:#d1d5db;stroke-width:1.5;stroke-dasharray:4 4}
+    .ln{stroke:#4b5563;stroke-width:1.5;fill:none}
+    .la{stroke:#4f46e5;stroke-width:1.5;fill:none}
+    .lg{stroke:#16a34a;stroke-width:1.5;fill:none}
+    .ret{stroke-dasharray:5 4}
+    .act{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.2}
+    .actg{fill:#dcfce7;stroke:#16a34a;stroke-width:1.2}
+    .warn{fill:#fef3c7;stroke:#d97706;stroke-width:1.5}
+    .note{fill:#f9fafb;stroke:#d1d5db;stroke-width:1.2}
+  </style>
+  <rect width="1060" height="800" fill="#ffffff"/>
+
+  <!-- heads: centers 110, 400, 650, 900 -->
+  <rect class="hd" x="40" y="24" width="140" height="48" rx="8"/><text class="t" x="110" y="53" text-anchor="middle">Browser tab</text>
+  <rect class="hda" x="310" y="24" width="180" height="48" rx="8"/><text class="t" x="400" y="45" text-anchor="middle">Request handler</text><text class="s" x="400" y="63" text-anchor="middle" font-size="12">any api replica</text>
+  <rect class="hda" x="535" y="24" width="230" height="48" rx="8"/><text class="t" x="650" y="45" text-anchor="middle">Producer</text><text class="s" x="650" y="63" text-anchor="middle" font-size="12">the replica that started the run</text>
+  <rect class="hd" x="830" y="24" width="140" height="48" rx="8"/><text class="t" x="900" y="45" text-anchor="middle">Redis Stream</text><text class="m" x="900" y="63" text-anchor="middle" font-size="11.5">zuesly:run:&lt;id&gt;:chunks</text>
+
+  <path class="life" d="M110 72V640"/>
+  <path class="life" d="M400 72V640"/>
+  <path class="life" d="M650 72V640"/>
+  <path class="life" d="M900 72V640"/>
+
+  <!-- producer activation whole run -->
+  <rect class="actg" x="644" y="100" width="12" height="500"/>
+  <!-- tail 1 -->
+  <rect class="act" x="394" y="110" width="12" height="130"/>
+  <!-- tail 2 -->
+  <rect class="act" x="394" y="430" width="12" height="190"/>
+
+  <!-- first request -->
+  <path class="la" d="M110 110H390" marker-end="url(#ai)"/>
+  <text class="m" x="122" y="102">POST /api/chat</text>
+  <path class="lg" d="M656 130H896" marker-end="url(#ag)"/>
+  <path class="lg" d="M656 150H896" marker-end="url(#ag)"/>
+  <path class="lg" d="M656 170H896" marker-end="url(#ag)"/>
+  <text class="m" x="668" y="122">XADD c1, c2, c3</text>
+  <path class="la" d="M390 200H114" marker-end="url(#ai)"/>
+  <text class="m" x="122" y="192">data: c1 … c3</text>
+  <text class="s" x="244" y="192">(tail 1)</text>
+
+  <!-- reload -->
+  <rect class="warn" x="30" y="232" width="330" height="56" rx="8"/>
+  <text class="t" x="44" y="255">Tab reloads: the connection drops</text>
+  <text class="s" x="44" y="275">the stream's cancel() aborts tail 1, nothing else</text>
+
+  <path class="lg" d="M656 262H896" marker-end="url(#ag)"/>
+  <path class="lg" d="M656 282H896" marker-end="url(#ag)"/>
+  <text class="m" x="668" y="254">XADD c4, c5</text>
+  <text class="s" x="668" y="304">the producer is not told and keeps going</text>
+
+  <!-- reload: thread fetch -->
+  <path class="la" d="M110 350H396" marker-end="url(#ai)"/>
+  <text class="m" x="122" y="342">GET /api/threads/:threadId</text>
+  <path class="la ret" d="M396 386H114" marker-end="url(#ai)"/>
+  <text class="s" x="122" y="378">stored messages + <tspan class="m" fill="#111827">activeRunId</tspan></text>
+
+  <!-- resume -->
+  <path class="la" d="M110 430H390" marker-end="url(#ai)"/>
+  <text class="m" x="122" y="422">GET /api/chat/:threadId/stream</text>
+
+  <path class="ln" d="M406 460H896" marker-end="url(#a)"/>
+  <text class="s" x="418" y="452">lock holder == activeRunId ?</text>
+  <path class="la" d="M896 496H410" marker-end="url(#ai)"/>
+  <text class="m" x="418" y="488">XRANGE (0 +</text>
+  <text class="s" x="518" y="488">c1 … c5</text>
+
+  <path class="la" d="M390 524H114" marker-end="url(#ai)"/>
+  <text class="m" x="122" y="516">data: c1 … c5</text>
+  <text class="s" x="244" y="516">replay, at once</text>
+
+  <path class="lg" d="M656 546H896" marker-end="url(#ag)"/>
+  <text class="m" x="668" y="538">XADD c6 … end</text>
+
+  <path class="la" d="M390 574H114" marker-end="url(#ai)"/>
+  <text class="m" x="122" y="566">data: c6 …</text>
+  <text class="s" x="222" y="566">live, as ticks arrive</text>
+
+  <path class="la" d="M390 612H114" marker-end="url(#ai)"/>
+  <text class="m" x="122" y="604">data: [DONE]</text>
+
+  <!-- outcomes -->
+  <text class="t" x="30" y="676">What the resume endpoint answers</text>
+  <rect class="note" x="30" y="690" width="320" height="86" rx="8"/>
+  <text class="t" x="44" y="714">Nothing generating</text>
+  <text class="s" x="44" y="736"><tspan class="m" fill="#111827">active_run_id</tspan> is null</text>
+  <text class="m" x="44" y="760">204 No Content</text>
+
+  <rect x="370" y="690" width="320" height="86" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text class="t" x="384" y="714">Run alive</text>
+  <text class="s" x="384" y="736">the thread lock still holds this run id</text>
+  <text class="m" x="384" y="760">200 text/event-stream</text>
+
+  <rect class="warn" x="710" y="690" width="320" height="86" rx="8"/>
+  <text class="t" x="724" y="714">Run orphaned</text>
+  <text class="s" x="724" y="736">lock expired or held by another run:</text>
+  <text class="s" x="724" y="760">run closed as failed, then <tspan class="m" fill="#111827">204</tspan></text>
+</svg>

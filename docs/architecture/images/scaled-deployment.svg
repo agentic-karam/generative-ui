@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" role="img" aria-labelledby="t d">
+  <title id="t">Zuesly scaled to several replicas</title>
+  <desc id="d">A load balancer in front of stateless web and api replicas. Every api replica holds two Redis connections and a small Postgres pool behind a connection pooler. Dashed boxes are pieces to add: a separate preview origin, a queue with run workers, object storage for blobs and telemetry.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker>
+    <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker>
+  </defs>
+  <style>
+    text{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;fill:#111827;font-size:13px}
+    .t{font-size:14px;font-weight:600}
+    .h{font-size:12px;font-weight:600;letter-spacing:.05em;fill:#4b5563}
+    .s{fill:#4b5563}
+    .m{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12.5px}
+    .box{fill:#f9fafb;stroke:#d1d5db;stroke-width:1.5}
+    .acc{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.5}
+    .grn{fill:#dcfce7;stroke:#16a34a;stroke-width:1.5}
+    .add{fill:#ffffff;stroke:#d97706;stroke-width:1.5;stroke-dasharray:6 4}
+    .ln{stroke:#4b5563;stroke-width:1.5;fill:none}
+    .la{stroke:#4f46e5;stroke-width:1.5;fill:none}
+    .ld{stroke:#d97706;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  </style>
+  <rect width="1120" height="720" fill="#ffffff"/>
+
+  <!-- column headers -->
+  <text class="h" x="24" y="34">CLIENTS</text>
+  <text class="h" x="236" y="34">EDGE</text>
+  <text class="h" x="448" y="34">STATELESS REPLICAS</text>
+  <text class="h" x="852" y="34">STATE</text>
+
+  <!-- clients -->
+  <rect class="box" x="24" y="150" width="164" height="110" rx="8"/>
+  <text class="t" x="38" y="176">Browsers</text>
+  <text class="s" x="38" y="198">one SSE response</text>
+  <text class="s" x="38" y="216">per generating tab,</text>
+  <text class="s" x="38" y="234">held for the whole run</text>
+
+  <!-- edge -->
+  <rect class="box" x="236" y="150" width="176" height="110" rx="8"/>
+  <text class="t" x="250" y="176">Load balancer</text>
+  <text class="s" x="250" y="198">no sticky sessions</text>
+  <text class="s" x="250" y="216">no response buffering</text>
+  <text class="s" x="250" y="234">long idle timeout</text>
+  <path class="la" d="M188 205H232" marker-end="url(#ai)"/>
+
+  <rect class="add" x="236" y="300" width="176" height="92" rx="8"/>
+  <text class="t" x="250" y="326">Preview origin</text>
+  <text class="s" x="250" y="348">own registrable domain,</text>
+  <text class="s" x="250" y="366">serves <tspan class="m" fill="#111827">/preview/*</tspan></text>
+
+  <!-- web replicas -->
+  <rect class="box" x="460" y="58" width="300" height="76" rx="8"/>
+  <rect class="box" x="454" y="52" width="300" height="76" rx="8"/>
+  <rect class="box" x="448" y="46" width="300" height="76" rx="8"/>
+  <text class="t" x="462" y="72">Next.js web  × N</text>
+  <text class="s" x="462" y="94">renders pages, proxies /api/*</text>
+  <text class="s" x="462" y="112">no state of its own</text>
+
+  <!-- api replicas -->
+  <rect class="acc" x="460" y="182" width="300" height="170" rx="8"/>
+  <rect class="acc" x="454" y="176" width="300" height="170" rx="8"/>
+  <rect class="acc" x="448" y="170" width="300" height="170" rx="8"/>
+  <text class="t" x="462" y="196">Hono api  × N</text>
+  <text class="s" x="462" y="220">request handlers and SSE tails</text>
+  <text class="s" x="462" y="240">in-process run producers (today)</text>
+  <line x1="462" y1="254" x2="734" y2="254" stroke="#c7d2fe"/>
+  <text class="s" x="462" y="276">per process:</text>
+  <text class="m" x="462" y="296">2 Redis connections</text>
+  <text class="m" x="462" y="316">Postgres pool, max 10</text>
+
+  <path class="la" d="M412 190H430V84H444" marker-end="url(#ai)"/>
+  <path class="la" d="M598 122V166" marker-end="url(#ai)"/>
+  <text class="s" x="610" y="150">/api/*</text>
+  <path class="ld" d="M412 346H430V300H444" marker-end="url(#a)"/>
+
+  <!-- workers (to add) -->
+  <rect class="add" x="448" y="420" width="300" height="110" rx="8"/>
+  <text class="t" x="462" y="446">Run workers  × M</text>
+  <text class="s" x="462" y="468">pull a run from a queue, call the model,</text>
+  <text class="s" x="462" y="488">append chunks, heartbeat the thread lock</text>
+  <text class="s" x="462" y="510">scale on runs, not on open connections</text>
+  <path class="ld" d="M598 346V416" marker-end="url(#a)"/>
+  <text class="s" x="610" y="388">enqueue</text>
+
+  <!-- state -->
+  <rect class="grn" x="852" y="170" width="244" height="120" rx="8"/>
+  <text class="t" x="866" y="196">Redis</text>
+  <text class="s" x="866" y="218">run streams (TTL 1 h)</text>
+  <text class="s" x="866" y="238">thread locks (TTL 10 min)</text>
+  <text class="s" x="866" y="258">sessions, rate counters</text>
+  <text class="s" x="866" y="278">pub/sub: tick and cancel</text>
+
+  <rect class="box" x="852" y="330" width="244" height="64" rx="8"/>
+  <text class="t" x="866" y="356">Connection pooler</text>
+  <text class="s" x="866" y="378">when N × 10 nears the limit</text>
+
+  <rect class="grn" x="852" y="430" width="244" height="100" rx="8"/>
+  <text class="t" x="866" y="456">Postgres</text>
+  <text class="s" x="866" y="478">accounts, apps, threads,</text>
+  <text class="s" x="866" y="498">messages, runs + chunk logs,</text>
+  <text class="s" x="866" y="518">blobs, files, versions</text>
+  <path class="ln" d="M974 394V426" marker-end="url(#a)"/>
+
+  <path class="ln" d="M748 230H848" marker-end="url(#a)"/>
+  <path class="ln" d="M748 310H800V362H848" marker-end="url(#a)"/>
+  <path class="ld" d="M748 450H790V250H848" marker-end="url(#a)"/>
+  <path class="ld" d="M748 500H848" marker-end="url(#a)"/>
+
+  <!-- to add row -->
+  <rect class="add" x="448" y="580" width="300" height="80" rx="8"/>
+  <text class="t" x="462" y="606">Telemetry</text>
+  <text class="s" x="462" y="628">traces per run and step, stream lag,</text>
+  <text class="s" x="462" y="646">lock age, Redis memory, pool waits</text>
+
+  <rect class="add" x="852" y="580" width="244" height="80" rx="8"/>
+  <text class="t" x="866" y="606">Object storage</text>
+  <text class="s" x="866" y="628">blob bodies, archived run logs,</text>
+  <text class="s" x="866" y="646">keyed by hash and run id</text>
+  <path class="ld" d="M974 530V576" marker-end="url(#a)"/>
+
+  <!-- legend -->
+  <rect class="box" x="24" y="592" width="18" height="18" rx="3"/>
+  <text class="s" x="52" y="606">in the repository today</text>
+  <rect class="add" x="24" y="624" width="18" height="18" rx="3"/>
+  <text class="s" x="52" y="638">to add (see the list in the chapter)</text>
+  <rect class="grn" x="24" y="656" width="18" height="18" rx="3"/>
+  <text class="s" x="52" y="670">holds state</text>
+</svg>

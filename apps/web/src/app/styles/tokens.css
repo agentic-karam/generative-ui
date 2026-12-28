@@ -1,0 +1,119 @@
+/*
+ * Every raw value in the app lives in this file. Components use the Tailwind
+ * names from the @theme block; nothing else writes a colour, radius or shadow.
+ */
+
+/* Light and dark share one declaration each through light-dark(), switched by color-scheme below. */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(oklch(98.3% 0.004 75), oklch(15.5% 0.014 285));
+  --background: light-dark(oklch(100% 0 0 / 0.38), oklch(100% 0 0 / 0.045));
+  --foreground: light-dark(oklch(14.1% 0.005 285.8), oklch(96% 0.004 285));
+  --card: light-dark(oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0.065));
+  --card-hover: light-dark(oklch(100% 0 0 / 0.82), oklch(100% 0 0 / 0.12));
+  --muted: light-dark(oklch(45% 0.03 285 / 0.07), oklch(100% 0 0 / 0.07));
+  --muted-foreground: light-dark(oklch(48% 0.016 285.9), oklch(74% 0.014 285));
+  --border: light-dark(oklch(35% 0.03 285 / 0.11), oklch(100% 0 0 / 0.1));
+  --border-faint: light-dark(oklch(35% 0.03 285 / 0.07), oklch(100% 0 0 / 0.06));
+  --border-strong: light-dark(oklch(35% 0.03 285 / 0.2), oklch(100% 0 0 / 0.2));
+  --primary: light-dark(oklch(21% 0.006 285.9), oklch(95% 0.004 285));
+  --primary-foreground: light-dark(oklch(98.5% 0 0), oklch(17% 0.01 285));
+  --brand: light-dark(oklch(52% 0.21 277), oklch(70% 0.16 277));
+  --brand-foreground: light-dark(oklch(99% 0 0), oklch(15% 0.02 277));
+  --brand-soft: light-dark(oklch(52% 0.21 277 / 0.1), oklch(70% 0.16 277 / 0.16));
+  --ring: light-dark(oklch(76.5% 0.1 283.7), oklch(62% 0.13 283));
+  --destructive: light-dark(oklch(57.7% 0.245 27.3), oklch(70% 0.19 25));
+  --success: light-dark(oklch(60% 0.14 155), oklch(74% 0.15 155));
+  --warning: light-dark(oklch(70% 0.15 70), oklch(80% 0.14 75));
+  --sidebar-accent: light-dark(oklch(100% 0 0 / 0.62), oklch(100% 0 0 / 0.1));
+  --scrim: light-dark(oklch(0% 0 0 / 0.3), oklch(0% 0 0 / 0.55));
+  --tooltip: light-dark(oklch(21% 0.01 285 / 0.78), oklch(32% 0.015 285 / 0.85));
+  --tooltip-foreground: oklch(98.5% 0 0);
+
+  /* Glass: the lit edge, the dense fill for floating surfaces, and the tint shadows fall in. */
+  --glass-edge: light-dark(oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.13));
+  --glass-highlight: light-dark(oklch(100% 0 0 / 0.8), oklch(100% 0 0 / 0.08));
+  --glass-strong: light-dark(oklch(100% 0 0 / 0.8), oklch(21% 0.016 285 / 0.8));
+  --shadow-tint: light-dark(oklch(35% 0.08 285 / 0.18), oklch(0% 0 0 / 0.5));
+  --shadow-tint-soft: light-dark(oklch(35% 0.08 285 / 0.07), oklch(0% 0 0 / 0.25));
+  --shadow-tint-deep: light-dark(oklch(30% 0.08 285 / 0.32), oklch(0% 0 0 / 0.7));
+  --glass-blur: 22px;
+  --glass-blur-strong: 28px;
+
+  /* The four washes behind the glass. */
+  --wash-indigo: light-dark(oklch(80% 0.13 277 / 0.7), oklch(42% 0.19 277 / 0.6));
+  --wash-peach: light-dark(oklch(86% 0.11 50 / 0.75), oklch(45% 0.13 45 / 0.42));
+  --wash-teal: light-dark(oklch(86% 0.1 195 / 0.65), oklch(42% 0.1 200 / 0.45));
+  --wash-pink: light-dark(oklch(88% 0.09 340 / 0.55), oklch(40% 0.14 335 / 0.38));
+
+  /* One colour per stream event group in the inspector. */
+  --event-lifecycle: light-dark(oklch(14% 0.005 285 / 0.4), oklch(96% 0.004 285 / 0.45));
+  --event-text: oklch(68% 0.15 237);
+  --event-reasoning: oklch(61% 0.22 293);
+  --event-tool: oklch(77% 0.16 70);
+  --event-data: oklch(70% 0.15 162);
+  --event-meta: oklch(70% 0.04 257);
+  --event-error: oklch(64% 0.21 25);
+
+  /* Pages rendered inside a preview frame are the owner's app, so the frame is white in both themes. */
+  --preview-canvas: oklch(100% 0 0);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-faint: var(--border-faint);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-scrim: var(--scrim);
+  --color-tooltip: var(--tooltip);
+  --color-tooltip-foreground: var(--tooltip-foreground);
+  --color-glass-edge: var(--glass-edge);
+  --color-preview-canvas: var(--preview-canvas);
+  --color-event-lifecycle: var(--event-lifecycle);
+  --color-event-text: var(--event-text);
+  --color-event-reasoning: var(--event-reasoning);
+  --color-event-tool: var(--event-tool);
+  --color-event-data: var(--event-data);
+  --color-event-meta: var(--event-meta);
+  --color-event-error: var(--event-error);
+
+  --shadow-glass: 0 1px 0 var(--glass-highlight) inset, 0 10px 34px -12px var(--shadow-tint);
+  --shadow-float: 0 1px 0 var(--glass-highlight) inset, 0 18px 50px -14px var(--shadow-tint-deep);
+  --shadow-chip: 0 1px 0 var(--glass-highlight) inset, 0 1px 3px var(--shadow-tint-soft);
+  --shadow-raised: 0 1px 0 var(--glass-highlight) inset, 0 2px 10px -4px var(--shadow-tint);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+
+  --spacing-sidebar: 12rem;
+  --spacing-header: 2.75rem;
+}

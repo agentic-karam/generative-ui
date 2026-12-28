@@ -1,0 +1,5 @@
+{
+  "types": ["feat", "fix", "refactor", "perf", "test", "docs", "style", "build", "ci", "chore", "revert"],
+  "scopes": ["web", "api", "contracts", "harness", "tools", "docs", "ci", "deps", "infra", "repo"],
+  "maxSubjectLength": 100
+}

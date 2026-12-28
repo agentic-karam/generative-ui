@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" role="img" aria-labelledby="t d">
+  <title id="t">The agent loop of one run</title>
+  <desc id="d">runAgent opens a UI message stream, writes start, then streamText loops over steps. Each step calls the model, then runs tools that have an execute function. The loop ends when the model stops calling tools, the step limit is reached, a tool without execute is called, a tool needs approval, or the run is aborted. Then a version is snapshotted and finish is written.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker>
+    <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker>
+  </defs>
+  <style>
+    text{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;fill:#111827;font-size:13px}
+    .t{font-size:14px;font-weight:600}
+    .s{fill:#4b5563}
+    .m{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12.5px}
+    .box{fill:#f9fafb;stroke:#d1d5db;stroke-width:1.5}
+    .acc{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.5}
+    .grn{fill:#dcfce7;stroke:#16a34a;stroke-width:1.5}
+    .amb{fill:#fef3c7;stroke:#d97706;stroke-width:1.5}
+    .ln{stroke:#4b5563;stroke-width:1.5;fill:none}
+    .la{stroke:#4f46e5;stroke-width:1.5;fill:none}
+    .lm{stroke:#d97706;stroke-width:1.5;fill:none}
+    .frame{fill:none;stroke:#4f46e5;stroke-width:1.5;stroke-dasharray:6 4}
+  </style>
+  <rect width="1100" height="700" fill="#ffffff"/>
+
+  <!-- column 1: setup -->
+  <rect class="box" x="24" y="40" width="230" height="74" rx="8"/>
+  <text class="t" x="38" y="64">History in</text>
+  <text class="s" x="38" y="84">validated thread, ending in the</text>
+  <text class="s" x="38" y="102">message that triggered the run</text>
+
+  <rect class="box" x="24" y="150" width="230" height="92" rx="8"/>
+  <text class="t" x="38" y="174">Open the message</text>
+  <text class="m" x="38" y="196">start</text>
+  <text class="s" x="80" y="196">id reused if continuing</text>
+  <text class="m" x="38" y="216">data-agent-phase</text>
+  <text class="s" x="168" y="216">thinking</text>
+  <path class="ln" d="M139 114V146" marker-end="url(#a)"/>
+
+  <rect class="box" x="24" y="278" width="230" height="92" rx="8"/>
+  <text class="t" x="38" y="302">Prepare the call</text>
+  <text class="m" x="38" y="324">convertToModelMessages</text>
+  <text class="s" x="38" y="344">instructions with the file list,</text>
+  <text class="s" x="38" y="360">tools bound to this app</text>
+  <path class="ln" d="M139 242V274" marker-end="url(#a)"/>
+
+  <!-- loop frame -->
+  <rect class="frame" x="300" y="40" width="500" height="420" rx="12"/>
+  <text class="t" x="316" y="66" fill="#4f46e5">streamText loop</text>
+  <text class="s" x="476" y="66">one pass = one step, at most 8</text>
+
+  <rect class="acc" x="330" y="90" width="440" height="100" rx="8"/>
+  <text class="t" x="346" y="114">Model step</text>
+  <text class="m" x="346" y="138">start-step</text>
+  <text class="s" x="346" y="158">reasoning-*, text-*, tool-input-*, then one</text>
+  <text class="m" x="346" y="176">tool-input-available</text>
+  <text class="s" x="506" y="176">per tool call</text>
+
+  <path class="la" d="M254 324H316V140H326" marker-end="url(#ai)"/>
+
+  <rect class="box" x="330" y="230" width="440" height="52" rx="8"/>
+  <text class="t" x="346" y="252">Did the model call tools?</text>
+  <text class="s" x="346" y="270">no: the loop is done</text>
+  <path class="la" d="M550 190V226" marker-end="url(#ai)"/>
+
+  <rect class="grn" x="330" y="322" width="440" height="112" rx="8"/>
+  <text class="t" x="346" y="346">Run the tools that have execute</text>
+  <text class="m" x="346" y="370">writeFile  readFile  listFiles  updateRoadmap</text>
+  <text class="s" x="346" y="392">each result becomes <tspan class="m" fill="#111827">tool-output-available</tspan></text>
+  <text class="s" x="346" y="412">or <tspan class="m" fill="#111827">tool-output-error</tspan>; file writes also emit data parts</text>
+  <path class="la" d="M550 282V318" marker-end="url(#ai)"/>
+  <text class="s" x="562" y="305">yes</text>
+
+  <!-- back edge -->
+  <path class="la" d="M770 378H786V140H774" marker-end="url(#ai)"/>
+  <text class="s" x="776" y="216" text-anchor="end">every call answered: next step</text>
+
+  <!-- exits on the right -->
+  <rect class="amb" x="850" y="90" width="226" height="88" rx="8"/>
+  <text class="t" x="864" y="114">Pause: askChoice</text>
+  <text class="s" x="864" y="134">no execute, so the call stays</text>
+  <text class="s" x="864" y="152">unanswered until the browser</text>
+  <text class="s" x="864" y="170">sends the answer</text>
+
+  <rect class="amb" x="850" y="200" width="226" height="88" rx="8"/>
+  <text class="t" x="864" y="224">Pause: deleteFile</text>
+  <text class="m" x="864" y="246">tool-approval-request</text>
+  <text class="s" x="864" y="266">runs only after the owner</text>
+  <text class="s" x="864" y="282">approves, in a new run</text>
+
+  <rect class="box" x="850" y="310" width="226" height="70" rx="8"/>
+  <text class="t" x="864" y="334">Step limit</text>
+  <text class="m" x="864" y="356">stopWhen: isStepCount(8)</text>
+
+  <rect class="box" x="850" y="396" width="226" height="74" rx="8"/>
+  <text class="t" x="864" y="420">Stop</text>
+  <text class="s" x="864" y="440"><tspan class="m" fill="#111827">abortSignal</tspan>, fired by the</text>
+  <text class="s" x="864" y="458">cancel channel</text>
+
+  <path class="lm" d="M800 134H846" marker-end="url(#am)"/>
+  <path class="lm" d="M800 244H846" marker-end="url(#am)"/>
+  <path class="ln" d="M800 345H846" marker-end="url(#a)"/>
+  <path class="ln" d="M800 431H846" marker-end="url(#a)"/>
+
+  <!-- after loop -->
+  <path class="ln" d="M550 460V506" marker-end="url(#a)"/>
+  <text class="s" x="562" y="488">loop over, for any of the reasons on the right</text>
+
+  <rect class="grn" x="300" y="510" width="240" height="96" rx="8"/>
+  <text class="t" x="314" y="534">Snapshot a version</text>
+  <text class="s" x="314" y="554">only if a file changed and</text>
+  <text class="s" x="314" y="572">the run was not stopped</text>
+  <text class="m" x="314" y="594">data-version</text>
+
+  <rect class="box" x="580" y="510" width="220" height="96" rx="8"/>
+  <text class="t" x="594" y="534">Close the message</text>
+  <text class="m" x="594" y="556">finish</text>
+  <text class="s" x="594" y="576">finish reason, steps and</text>
+  <text class="s" x="594" y="594">token usage as metadata</text>
+  <path class="ln" d="M540 558H576" marker-end="url(#a)"/>
+
+  <rect class="box" x="850" y="510" width="226" height="96" rx="8"/>
+  <text class="t" x="864" y="534">onEnd</text>
+  <text class="s" x="864" y="554">the assembled response</text>
+  <text class="s" x="864" y="572">message is upserted into</text>
+  <text class="m" x="864" y="594">messages</text>
+  <path class="ln" d="M800 558H846" marker-end="url(#a)"/>
+
+  <!-- legend -->
+  <rect x="24" y="652" width="16" height="16" rx="3" fill="#eef2ff" stroke="#4f46e5"/><text class="s" x="50" y="665">model</text>
+  <rect x="120" y="652" width="16" height="16" rx="3" fill="#dcfce7" stroke="#16a34a"/><text class="s" x="146" y="665">writes to the app</text>
+  <rect x="290" y="652" width="16" height="16" rx="3" fill="#fef3c7" stroke="#d97706"/><text class="s" x="316" y="665">waits for the owner; the next request continues the same assistant message</text>
+</svg>

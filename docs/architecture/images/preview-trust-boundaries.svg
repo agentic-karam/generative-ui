@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 690" role="img" aria-labelledby="t d">
+  <title id="t">Trust boundaries of the preview and the visual editor</title>
+  <desc id="d">The editor page on the web origin is trusted and holds the session cookie. The preview iframe is sandboxed onto an opaque origin and holds only a signed token in its URL. They talk only through postMessage. Visual edits are applied to the HTML source on the server.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker>
+    <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker>
+  </defs>
+  <style>
+    text{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;fill:#111827;font-size:13px}
+    .t{font-size:14px;font-weight:600}
+    .h{font-size:12px;font-weight:600;letter-spacing:.05em}
+    .s{fill:#4b5563}
+    .m{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12.5px}
+    .box{fill:#ffffff;stroke:#d1d5db;stroke-width:1.5}
+    .ln{stroke:#4b5563;stroke-width:1.5;fill:none}
+    .la{stroke:#4f46e5;stroke-width:1.5;fill:none}
+    .lm{stroke:#d97706;stroke-width:1.5;fill:none}
+  </style>
+  <rect width="1100" height="690" fill="#ffffff"/>
+
+  <!-- trusted zone: browser editor -->
+  <rect x="24" y="30" width="480" height="270" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text class="h" x="40" y="54" fill="#4f46e5">TRUSTED: EDITOR PAGE, WEB ORIGIN</text>
+  <rect class="box" x="40" y="70" width="448" height="96" rx="8"/>
+  <text class="t" x="54" y="94">Visual editor panel</text>
+  <text class="s" x="54" y="116">holds the session cookie (httpOnly) and the pending edits</text>
+  <text class="s" x="54" y="136">listens for messages whose <tspan class="m" fill="#111827">source</tspan> is <tspan class="m" fill="#111827">zuesly-preview</tspan></text>
+  <text class="s" x="54" y="154">cannot read the iframe's DOM: it is another origin</text>
+  <rect class="box" x="40" y="186" width="448" height="96" rx="8"/>
+  <text class="t" x="54" y="210">The iframe element</text>
+  <text class="m" x="54" y="234">sandbox="allow-scripts"</text>
+  <text class="s" x="54" y="254">no <tspan class="m" fill="#111827">allow-same-origin</tspan>, so the document inside gets</text>
+  <text class="s" x="54" y="272">an opaque origin whatever URL it loaded from</text>
+
+  <!-- untrusted zone: preview -->
+  <rect x="24" y="390" width="480" height="270" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text class="h" x="40" y="414" fill="#b45309">UNTRUSTED: PREVIEW DOCUMENT, OPAQUE ORIGIN</text>
+  <rect class="box" x="40" y="430" width="448" height="96" rx="8"/>
+  <text class="t" x="54" y="454">Generated app</text>
+  <text class="s" x="54" y="476">HTML, CSS and JS written by the agent or the owner</text>
+  <text class="s" x="54" y="496">no cookies, no storage, no access to the parent</text>
+  <text class="s" x="54" y="514">CSP: <tspan class="m" fill="#111827">connect-src 'none'; form-action 'none'</tspan></text>
+  <rect class="box" x="40" y="546" width="448" height="96" rx="8"/>
+  <text class="t" x="54" y="570">Injected bridge script</text>
+  <text class="s" x="54" y="592">appended last in <tspan class="m" fill="#111827">&lt;body&gt;</tspan> of every HTML response</text>
+  <text class="s" x="54" y="612">posts only to the web origin, accepts only from it</text>
+  <text class="s" x="54" y="630">shares the page with the app: the app can imitate it</text>
+
+  <!-- postMessage channel -->
+  <path class="lm" d="M150 386V304" marker-end="url(#am)"/>
+  <text class="m" x="162" y="338">ready  select  console</text>
+  <text class="s" x="162" y="356">data, validated by the editor</text>
+  <path class="la" d="M130 304V386" marker-end="url(#ai)"/>
+  <text class="m" x="118" y="338" text-anchor="end">mode  apply</text>
+  <text class="m" x="118" y="356" text-anchor="end">deselect</text>
+
+  <!-- server zone -->
+  <rect x="620" y="30" width="456" height="630" rx="12" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+  <text class="h" x="636" y="54" fill="#4b5563">SERVER: HONO API</text>
+
+  <rect class="box" x="636" y="70" width="424" height="96" rx="8"/>
+  <text class="t" x="650" y="94">Session routes</text>
+  <text class="m" x="650" y="116">GET /api/orgs/:org/apps/:app</text>
+  <text class="s" x="650" y="136">authz check, then mints a preview token:</text>
+  <text class="m" x="650" y="154">appId.version.expires.hmac</text>
+
+  <rect class="box" x="636" y="186" width="424" height="116" rx="8"/>
+  <text class="t" x="650" y="210">Visual edit route</text>
+  <text class="m" x="650" y="232">POST /api/apps/:appId/visual-edits</text>
+  <text class="s" x="650" y="252">zod-checked edits: file, child-index path, styles, text</text>
+  <text class="s" x="650" y="272">parse5 walks the stored HTML, merges inline style,</text>
+  <text class="s" x="650" y="290">writes the file, snapshots a <tspan class="m" fill="#111827">visual</tspan> version</text>
+
+  <rect class="box" x="636" y="430" width="424" height="212" rx="8"/>
+  <text class="t" x="650" y="454">Preview route (no session)</text>
+  <text class="m" x="650" y="476">GET /preview/:token/*</text>
+  <text class="s" x="650" y="500">verifies the HMAC in constant time and the expiry</text>
+  <text class="s" x="650" y="520">serves the working tree, or one version's manifest</text>
+  <text class="s" x="650" y="540">adds the bridge to <tspan class="m" fill="#111827">.html</tspan> responses</text>
+  <text class="s" x="650" y="566">headers on every response:</text>
+  <text class="m" x="650" y="586">frame-ancestors &lt;web origin&gt;</text>
+  <text class="m" x="650" y="604">cache-control: no-store</text>
+  <text class="m" x="650" y="622">referrer-policy: no-referrer, nosniff</text>
+
+  <!-- arrows editor -> server -->
+  <path class="la" d="M488 118H632" marker-end="url(#ai)"/>
+  <text class="s" x="500" y="110">cookie</text>
+  <path class="la" d="M488 244H632" marker-end="url(#ai)"/>
+  <text class="s" x="500" y="236">cookie + edits</text>
+  <!-- iframe -> preview route -->
+  <path class="lm" d="M488 478H632" marker-end="url(#am)"/>
+  <text class="s" x="500" y="470">token in the path</text>
+  <path class="ln" d="M632 594H492" marker-end="url(#a)" stroke-dasharray="5 4"/>
+  <text class="s" x="500" y="586">HTML + bridge</text>
+
+  <!-- storage hint -->
+  <rect class="box" x="636" y="330" width="424" height="72" rx="8"/>
+  <text class="t" x="650" y="354">App files in Postgres</text>
+  <text class="s" x="650" y="376">the single source both routes read; the live DOM in the</text>
+  <text class="s" x="650" y="392">iframe is never written back</text>
+  <path class="ln" d="M848 302V326" marker-end="url(#a)"/>
+  <path class="ln" d="M848 430V406" marker-end="url(#a)"/>
+</svg>

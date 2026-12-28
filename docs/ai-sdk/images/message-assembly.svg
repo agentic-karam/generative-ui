@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 934" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t d">
+<title id="t">One assistant message assembled from UI message stream chunks</title>
+<desc id="d">Chunks arrive in order on the left; each one creates or updates a part of the message on the right, or is consumed without leaving a part.</desc>
+<defs><marker id="a-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><marker id="a-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker></defs>
+<rect width="1000" height="934" fill="#ffffff"/>
+<text x="40" y="38" font-size="18" font-weight="600" fill="#111827">One message, assembled chunk by chunk</text>
+<text x="40" y="78" font-size="14" font-weight="600" fill="#111827">Chunks, in arrival order</text>
+<text x="460" y="78" font-size="13" fill="#4b5563" text-anchor="end">each line is one data: frame</text>
+<text x="560" y="78" font-size="14" font-weight="600" fill="#111827">Effect on the assistant message</text>
+<line x1="22" y1="96" x2="22" y2="860" stroke="#4b5563" stroke-width="1.5" marker-end="url(#a-grey)"/>
+<text x="16" y="478.0" font-size="13" fill="#4b5563" text-anchor="middle" transform="rotate(-90 16 478.0)">time</text>
+<rect x="40" y="96" width="420" height="46" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="123.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">start  { messageId, messageMetadata }</text>
+<line x1="466" y1="119.0" x2="552" y2="119.0" stroke="#4f46e5" stroke-width="1.75" marker-end="url(#a-indigo)"/>
+<rect x="560" y="96.0" width="400" height="46" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+<text x="574" y="115.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#3730a3">message</text>
+<text x="574" y="132.0" font-size="13" fill="#4b5563">id and metadata set; parts: []</text>
+<rect x="40" y="152" width="420" height="46" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="179.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">data-agent-phase  { transient: true }</text>
+<line x1="466" y1="175.0" x2="552" y2="175.0" stroke="#d97706" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#a-amber)"/>
+<rect x="560" y="152.0" width="400" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-dasharray="5 4"/>
+<text x="574" y="171.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#92400e">not stored</text>
+<text x="574" y="188.0" font-size="13" fill="#4b5563">delivered to onData only</text>
+<rect x="40" y="208" width="420" height="46" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="235.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">start-step</text>
+<line x1="466" y1="231.0" x2="552" y2="231.0" stroke="#4f46e5" stroke-width="1.75" marker-end="url(#a-indigo)"/>
+<rect x="560" y="208.0" width="400" height="46" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+<text x="574" y="227.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#3730a3">step-start</text>
+<text x="574" y="244.0" font-size="13" fill="#4b5563">parts[0]</text>
+<rect x="40" y="264" width="420" height="80" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="286.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">reasoning-start  { id }</text>
+<text x="54" y="308.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">reasoning-delta  { id, delta }  × n</text>
+<text x="54" y="330.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">reasoning-end  { id }</text>
+<line x1="466" y1="304.0" x2="552" y2="304.0" stroke="#4f46e5" stroke-width="1.75" marker-end="url(#a-indigo)"/>
+<rect x="560" y="281.0" width="400" height="46" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+<text x="574" y="300.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#3730a3">reasoning</text>
+<text x="574" y="317.0" font-size="13" fill="#4b5563">text grows; state: streaming → done</text>
+<rect x="40" y="354" width="420" height="80" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="376.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">text-start  { id }</text>
+<text x="54" y="398.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">text-delta  { id, delta }  × n</text>
+<text x="54" y="420.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">text-end  { id }</text>
+<line x1="466" y1="394.0" x2="552" y2="394.0" stroke="#4f46e5" stroke-width="1.75" marker-end="url(#a-indigo)"/>
+<rect x="560" y="371.0" width="400" height="46" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+<text x="574" y="390.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#3730a3">text</text>
+<text x="574" y="407.0" font-size="13" fill="#4b5563">text grows; state: streaming → done</text>
+<rect x="40" y="444" width="420" height="80" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="466.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">tool-input-start  { toolCallId, toolName }</text>
+<text x="54" y="488.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">tool-input-delta  { inputTextDelta }  × n</text>
+<text x="54" y="510.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">tool-input-available  { input }</text>
+<line x1="466" y1="484.0" x2="552" y2="484.0" stroke="#4f46e5" stroke-width="1.75" marker-end="url(#a-indigo)"/>
+<rect x="560" y="461.0" width="400" height="46" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+<text x="574" y="480.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#3730a3">tool-writeFile</text>
+<text x="574" y="497.0" font-size="13" fill="#4b5563">state: input-streaming → input-available</text>
+<rect x="40" y="534" width="420" height="46" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="561.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">data-file-change  { id, data }</text>
+<line x1="466" y1="557.0" x2="552" y2="557.0" stroke="#4f46e5" stroke-width="1.75" marker-end="url(#a-indigo)"/>
+<rect x="560" y="534.0" width="400" height="46" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+<text x="574" y="553.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#3730a3">data-file-change</text>
+<text x="574" y="570.0" font-size="13" fill="#4b5563">a later chunk with the same id replaces it</text>
+<rect x="40" y="590" width="420" height="46" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="617.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">tool-output-available  { toolCallId, output }</text>
+<line x1="466" y1="613.0" x2="552" y2="613.0" stroke="#4f46e5" stroke-width="1.75" marker-end="url(#a-indigo)"/>
+<rect x="560" y="590.0" width="400" height="46" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+<text x="574" y="609.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#3730a3">tool-writeFile  (same part)</text>
+<text x="574" y="626.0" font-size="13" fill="#4b5563">state: output-available; output set</text>
+<rect x="40" y="646" width="420" height="46" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="673.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">finish-step</text>
+<line x1="466" y1="669.0" x2="552" y2="669.0" stroke="#d97706" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#a-amber)"/>
+<rect x="560" y="646.0" width="400" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-dasharray="5 4"/>
+<text x="574" y="665.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#92400e">no part</text>
+<text x="574" y="682.0" font-size="13" fill="#4b5563">closes the step; the next one adds step-start</text>
+<rect x="40" y="702" width="420" height="46" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="729.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">data-version  { id, data }</text>
+<line x1="466" y1="725.0" x2="552" y2="725.0" stroke="#4f46e5" stroke-width="1.75" marker-end="url(#a-indigo)"/>
+<rect x="560" y="702.0" width="400" height="46" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+<text x="574" y="721.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#3730a3">data-version</text>
+<text x="574" y="738.0" font-size="13" fill="#4b5563">appended after the model’s parts</text>
+<rect x="40" y="758" width="420" height="46" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="785.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">finish  { finishReason, messageMetadata }</text>
+<line x1="466" y1="781.0" x2="552" y2="781.0" stroke="#16a34a" stroke-width="1.75" marker-end="url(#a-green)"/>
+<rect x="560" y="758.0" width="400" height="46" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+<text x="574" y="777.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#166534">message.metadata</text>
+<text x="574" y="794.0" font-size="13" fill="#4b5563">merged with start and message-metadata</text>
+<rect x="40" y="814" width="420" height="46" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="54" y="841.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#111827" xml:space="preserve">[DONE]</text>
+<line x1="466" y1="837.0" x2="552" y2="837.0" stroke="#d97706" stroke-width="1.75" stroke-dasharray="5 4" marker-end="url(#a-amber)"/>
+<rect x="560" y="814.0" width="400" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-dasharray="5 4"/>
+<text x="574" y="833.0" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5" font-weight="600" fill="#92400e">end of stream</text>
+<text x="574" y="850.0" font-size="13" fill="#4b5563">status: streaming → ready</text>
+<rect x="40" y="879" width="18" height="18" rx="4" fill="#ffffff" stroke="#4f46e5"/>
+<text x="66" y="893" font-size="13" fill="#4b5563">adds a part</text>
+<rect x="177" y="879" width="18" height="18" rx="4" fill="#eef2ff" stroke="#4f46e5"/>
+<text x="203" y="893" font-size="13" fill="#4b5563">updates a part in place</text>
+<rect x="398" y="879" width="18" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-dasharray="5 4"/>
+<text x="424" y="893" font-size="13" fill="#4b5563">leaves no part</text>
+<rect x="556" y="879" width="18" height="18" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+<text x="582" y="893" font-size="13" fill="#4b5563">message-level metadata</text>
+</svg>

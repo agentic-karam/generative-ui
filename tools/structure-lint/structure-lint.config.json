@@ -1,0 +1,17 @@
+{
+  "include": ["apps/**/*.{ts,tsx,mts}", "packages/**/*.{ts,tsx,mts}"],
+  "ignore": ["**/*.d.ts", "**/generated/**", "**/*.gen.{ts,tsx}", "apps/api/drizzle/**"],
+  "sizeCaps": [
+    { "glob": "**/*.test.{ts,tsx}", "max": 400 },
+    { "glob": "apps/web/src/**/*.tsx", "max": 150 },
+    { "glob": "apps/web/src/**/*.ts", "max": 200 },
+    { "glob": "apps/api/src/db/schema.ts", "max": 400 },
+    { "glob": "apps/api/src/db/schema/**/*.ts", "max": 400 },
+    { "glob": "apps/api/src/**/*.ts", "max": 300 },
+    { "glob": "packages/contracts/src/**/*.ts", "max": 300 }
+  ],
+  "oneComponent": {
+    "glob": "apps/web/src/**/*.tsx",
+    "exclude": ["**/*.test.tsx", "**/*.stories.tsx"]
+  }
+}

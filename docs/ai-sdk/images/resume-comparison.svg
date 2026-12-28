@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#111827">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4b5563"/>
+    </marker>
+    <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4f46e5"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="640" fill="#ffffff"/>
+
+  <text x="24" y="34" font-size="16" font-weight="600">Two ways to make a stream resumable</text>
+  <text x="24" y="54" fill="#4b5563">Top: the recipe in the SDK docs. Bottom: Zuesly. Solid arrows carry chunks; dashed arrows are requests or signals.</text>
+
+  <!-- ============ Panel A ============ -->
+  <rect x="24" y="76" width="952" height="250" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="44" y="104" font-size="14" font-weight="600">Documented recipe: resumable-stream</text>
+  <text x="44" y="124" fill="#4b5563">The producer keeps what it has sent and replays it to late readers over Redis pub/sub.</text>
+
+  <rect x="44" y="150" width="150" height="56" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="119" y="174" text-anchor="middle" font-weight="600">Model stream</text>
+  <text x="119" y="193" text-anchor="middle" fill="#4b5563">streamText</text>
+
+  <rect x="262" y="140" width="250" height="76" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="387" y="166" text-anchor="middle" font-weight="600">Producer (POST handler)</text>
+  <text x="387" y="186" text-anchor="middle" fill="#4b5563">completes the stream regardless</text>
+  <text x="387" y="204" text-anchor="middle" fill="#4b5563">of readers; buffers sent chunks</text>
+
+  <rect x="800" y="150" width="156" height="56" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="878" y="174" text-anchor="middle" font-weight="600">First client</text>
+  <text x="878" y="193" text-anchor="middle" fill="#4b5563">POST response</text>
+
+  <rect x="262" y="250" width="250" height="56" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="387" y="274" text-anchor="middle" font-weight="600">Redis pub/sub</text>
+  <text x="387" y="293" text-anchor="middle" fill="#4b5563">channel between instances</text>
+
+  <rect x="580" y="250" width="160" height="56" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="660" y="274" text-anchor="middle" font-weight="600">GET handler</text>
+  <text x="660" y="293" text-anchor="middle" fill="#4b5563">resumeExistingStream</text>
+
+  <rect x="800" y="250" width="156" height="56" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="878" y="274" text-anchor="middle" font-weight="600">Resuming client</text>
+  <text x="878" y="293" text-anchor="middle" fill="#4b5563">GET response</text>
+
+  <line x1="194" y1="178" x2="254" y2="178" stroke="#4b5563" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="512" y1="178" x2="792" y2="178" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ai)"/>
+  <text x="652" y="170" text-anchor="middle" font-size="12" fill="#4b5563">direct pipe</text>
+
+  <line x1="350" y1="216" x2="350" y2="242" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ai)"/>
+  <text x="342" y="234" text-anchor="end" font-size="12" fill="#4b5563">buffer + new chunks</text>
+  <line x1="424" y1="250" x2="424" y2="224" stroke="#4b5563" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="432" y="238" font-size="12" fill="#4b5563">"send me the stream"</text>
+
+  <line x1="512" y1="270" x2="572" y2="270" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ai)"/>
+  <line x1="580" y1="290" x2="520" y2="290" stroke="#4b5563" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <line x1="740" y1="278" x2="792" y2="278" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ai)"/>
+
+  <!-- ============ Panel B ============ -->
+  <rect x="24" y="346" width="952" height="270" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="44" y="374" font-size="14" font-weight="600">Zuesly: Redis Streams run log</text>
+  <text x="44" y="394" fill="#4b5563">The producer only appends. Every reader, first or late, replays the log from entry zero and then follows it.</text>
+
+  <rect x="44" y="430" width="150" height="56" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="119" y="454" text-anchor="middle" font-weight="600">Agent stream</text>
+  <text x="119" y="473" text-anchor="middle" fill="#4b5563">runAgent</text>
+
+  <rect x="242" y="430" width="150" height="56" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="317" y="454" text-anchor="middle" font-weight="600">produce()</text>
+  <text x="317" y="473" text-anchor="middle" fill="#4b5563">detached loop</text>
+
+  <rect x="450" y="416" width="200" height="84" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="550" y="440" text-anchor="middle" font-weight="600">Redis Stream</text>
+  <text x="550" y="460" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">zuesly:run:&lt;id&gt;:chunks</text>
+  <text x="550" y="482" text-anchor="middle" fill="#4b5563">one entry per chunk + tick</text>
+
+  <rect x="708" y="416" width="110" height="36" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="763" y="439" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">tailRun</text>
+  <rect x="708" y="464" width="110" height="36" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="763" y="487" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">tailRun</text>
+
+  <rect x="856" y="416" width="100" height="36" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="906" y="439" text-anchor="middle">POST client</text>
+  <rect x="856" y="464" width="100" height="36" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="906" y="487" text-anchor="middle">GET client</text>
+
+  <rect x="450" y="544" width="200" height="52" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="550" y="566" text-anchor="middle" font-weight="600">Postgres</text>
+  <text x="550" y="585" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12.5">runs.chunks</text>
+
+  <rect x="242" y="544" width="150" height="52" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="317" y="566" text-anchor="middle" font-weight="600">POST .../stop</text>
+  <text x="317" y="585" text-anchor="middle" fill="#4b5563">publishes cancel</text>
+
+  <line x1="194" y1="458" x2="234" y2="458" stroke="#4b5563" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="392" y1="458" x2="442" y2="458" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ai)"/>
+  <text x="417" y="448" text-anchor="middle" font-size="12" fill="#4b5563">XADD</text>
+  <line x1="650" y1="434" x2="700" y2="434" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ai)"/>
+  <line x1="650" y1="482" x2="700" y2="482" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ai)"/>
+  <line x1="818" y1="434" x2="848" y2="434" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ai)"/>
+  <line x1="818" y1="482" x2="848" y2="482" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ai)"/>
+
+  <line x1="550" y1="500" x2="550" y2="536" stroke="#16a34a" stroke-width="1.5" marker-end="url(#ag)"/>
+  <text x="560" y="523" font-size="12" fill="#4b5563">finalize copies the log when the run ends</text>
+
+  <line x1="317" y1="544" x2="317" y2="494" stroke="#4b5563" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="309" y="524" text-anchor="end" font-size="12" fill="#4b5563">abort signal</text>
+</svg>

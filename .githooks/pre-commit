@@ -1,0 +1,26 @@
+#!/bin/sh
+# Fast checks on what is about to be committed. Installed by `node tools/setup-hooks.mjs`.
+set -e
+
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+
+node tools/secret-scan/secret-scan.mjs --staged
+
+if [ -x node_modules/.bin/biome ]; then
+  node_modules/.bin/biome check --staged --no-errors-on-unmatched
+else
+  echo "pre-commit: biome is not installed, skipping format and lint (run pnpm install)" >&2
+fi
+
+sources=$(echo "$files" | grep -E '^(apps|packages)/.*\.(ts|tsx|mts)$' || true)
+# shellcheck disable=SC2086
+[ -z "$sources" ] || node tools/structure-lint/structure-lint.mjs $sources
+
+if echo "$files" | grep -qE '^(\.claude/|CLAUDE\.md$)'; then
+  node tools/harness-lint/harness-lint.mjs
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact --no-banner
+fi

@@ -1,0 +1,50 @@
+/* A panel of frosted glass: translucent fill, blurred backdrop, a lit top edge. */
+@utility glass {
+  background: var(--background);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+}
+
+/* For surfaces that float over text (menus, dialogs), where legibility needs a denser fill. */
+@utility glass-strong {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(180%);
+}
+
+/* Small repeated surfaces get the glass fill and edge without a blur each, which long lists cannot afford. */
+@utility glass-chip {
+  background: var(--card);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-chip);
+}
+
+@utility glass-tooltip {
+  background: var(--tooltip);
+  color: var(--tooltip-foreground);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@utility text-shimmer {
+  background: linear-gradient(90deg, var(--muted-foreground) 35%, var(--foreground) 50%, var(--muted-foreground) 65%);
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.2s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

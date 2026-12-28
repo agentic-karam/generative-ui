@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Hercules editor: observed network topology</title>
+  <desc id="d">The editor page on hercules.app talks to a REST API, a chat stream endpoint, first-party telemetry relays and a WebSocket host; the preview iframe is served from a separate domain and talks to the editor over postMessage and to Convex over its own WebSocket.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker>
+    <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker>
+  </defs>
+  <rect width="1040" height="600" fill="#ffffff"/>
+
+  <!-- browser -->
+  <rect x="20" y="20" width="400" height="560" rx="10" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="36" y="46" font-size="14" font-weight="600" fill="#111827">Browser tab</text>
+
+  <rect x="40" y="62" width="360" height="250" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="56" y="86" font-size="14" font-weight="600" fill="#111827">Editor page · hercules.app</text>
+  <text x="56" y="108" font-size="13" fill="#4b5563">TanStack Start + Router, Vite/Rolldown chunks</text>
+  <text x="56" y="128" font-size="13" fill="#4b5563">chat (AI SDK UI messages), TipTap composer</text>
+  <text x="56" y="148" font-size="13" fill="#4b5563">Monaco (Codebase), resizable panels</text>
+  <rect x="56" y="166" width="328" height="130" rx="6" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="70" y="188" font-size="13" font-weight="600" fill="#111827">Telemetry in the page</text>
+  <text x="70" y="210" font-size="13" fill="#4b5563">PostHog events, flags, session recording</text>
+  <text x="70" y="230" font-size="13" fill="#4b5563">Datadog RUM · Sentry · GTM / Google tags</text>
+  <text x="70" y="250" font-size="13" fill="#4b5563">Google Ads conversion requests</text>
+  <text x="70" y="270" font-size="13" fill="#4b5563">Cloudflare challenge script</text>
+
+  <rect x="40" y="372" width="360" height="190" rx="8" fill="#ffffff" stroke="#d97706"/>
+  <text x="56" y="396" font-size="14" font-weight="600" fill="#111827">Preview iframe · &lt;app&gt;.hercules-dev.com</text>
+  <text x="56" y="418" font-size="13" fill="#4b5563">generated app on a Vite dev server</text>
+  <text x="56" y="438" font-size="13" fill="#4b5563">sandbox: allow-scripts allow-same-origin …</text>
+  <text x="56" y="458" font-size="13" fill="#4b5563">first load: /…/preview-auth/callback?token=&lt;jwt&gt;</text>
+  <text x="56" y="478" font-size="13" fill="#4b5563">injected: iframe RPC, visual editor,</text>
+  <text x="56" y="498" font-size="13" fill="#4b5563">error handler scripts</text>
+
+  <!-- postMessage -->
+  <line x1="150" y1="312" x2="150" y2="372" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ai)" marker-start="url(#ai)"/>
+  <text x="162" y="338" font-size="13" fill="#4f46e5">postMessage</text>
+  <text x="162" y="356" font-size="13" fill="#4f46e5">JSON-RPC 2.0 + legacy shape</text>
+
+  <!-- servers -->
+  <text x="620" y="46" font-size="14" font-weight="600" fill="#111827">Servers (as seen from the client)</text>
+
+  <rect x="620" y="62" width="400" height="74" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="636" y="86" font-size="14" font-weight="600" fill="#111827">hercules.app · REST</text>
+  <text x="636" y="108" font-size="13" fill="#4b5563">/api/v1/… JSON, server: cloudflare, DYNAMIC</text>
+  <text x="636" y="126" font-size="13" fill="#4b5563">/assets/… immutable, cache HIT</text>
+
+  <rect x="620" y="150" width="400" height="74" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="636" y="174" font-size="14" font-weight="600" fill="#111827">hercules.app · POST /api/chat-app</text>
+  <text x="636" y="196" font-size="13" fill="#4b5563">text/event-stream of UI message chunks</text>
+  <text x="636" y="214" font-size="13" fill="#4b5563">metadata reports runtime "temporal"</text>
+
+  <rect x="620" y="238" width="400" height="74" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="636" y="262" font-size="14" font-weight="600" fill="#111827">hercules.app · relays</text>
+  <text x="636" y="284" font-size="13" fill="#4b5563">/relay-ImXi (PostHog) · /relay-dd (Datadog)</text>
+  <text x="636" y="302" font-size="13" fill="#4b5563">/relay-gt (Google tags) · /snty (Sentry)</text>
+
+  <rect x="620" y="326" width="400" height="56" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="636" y="350" font-size="14" font-weight="600" fill="#111827">ws.hercules.app · WebSocket</text>
+  <text x="636" y="370" font-size="13" fill="#4b5563">JSON-RPC: auth, live.subscribe (topics)</text>
+
+  <rect x="620" y="396" width="400" height="56" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="636" y="420" font-size="14" font-weight="600" fill="#111827">Google ad and analytics hosts</text>
+  <text x="636" y="440" font-size="13" fill="#4b5563">direct requests, not relayed</text>
+
+  <rect x="620" y="466" width="400" height="48" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="636" y="495" font-size="14" font-weight="600" fill="#111827">&lt;app&gt;.hercules-dev.com · dev machine</text>
+
+  <rect x="620" y="528" width="400" height="48" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="636" y="557" font-size="14" font-weight="600" fill="#111827">&lt;name&gt;.convex.cloud · app backend</text>
+
+  <!-- arrows editor -> servers -->
+  <path d="M400 100 H620" stroke="#4b5563" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="430" y="92" font-size="13" fill="#4b5563">fetch, most calls twice</text>
+  <path d="M400 150 H520 V187 H620" stroke="#4f46e5" stroke-width="1.5" fill="none" marker-end="url(#ai)"/>
+  <text x="430" y="142" font-size="13" fill="#4f46e5">SSE</text>
+  <path d="M384 230 H500 V275 H620" stroke="#4b5563" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M400 300 H480 V354 H620" stroke="#4b5563" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="490" y="346" font-size="13" fill="#4b5563">token in first frame</text>
+  <path d="M384 250 H460 V424 H620" stroke="#4b5563" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="470" y="416" font-size="13" fill="#4b5563">page URL in query</text>
+  <!-- iframe -> servers -->
+  <path d="M400 490 H620" stroke="#d97706" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="430" y="482" font-size="13" fill="#4b5563">HTTP + HMR socket</text>
+  <path d="M400 540 H520 V552 H620" stroke="#16a34a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="430" y="572" font-size="13" fill="#4b5563">sync WebSocket</text>
+</svg>

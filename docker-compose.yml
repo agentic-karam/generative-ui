@@ -1,0 +1,70 @@
+# `pnpm infra:up` starts Postgres and Redis for local development.
+# `pnpm stack:up` adds the `app` profile: schema setup, the api image and the web image.
+name: zuesly
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: zuesly
+      POSTGRES_PASSWORD: zuesly
+      POSTGRES_DB: zuesly
+    ports: ["127.0.0.1:5544:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zuesly"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    # No eviction: thread locks, sessions and live run streams must not vanish under memory pressure.
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction", "--appendonly", "no"]
+    ports: ["127.0.0.1:6390:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  schema:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    command: ["node", "dist/db/migrate.js"]
+    environment: &api-env
+      DATABASE_URL: postgres://zuesly:zuesly@postgres:5432/zuesly
+      REDIS_URL: redis://redis:6379
+      WEB_ORIGIN: http://localhost:3210
+      PUBLIC_API_ORIGIN: http://localhost:4210
+      # Required: the api refuses to boot in production without it, since a known secret makes preview tokens forgeable.
+      PREVIEW_SECRET: ${PREVIEW_SECRET:-}
+      ZUESLY_MODEL: ${ZUESLY_MODEL:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      AI_GATEWAY_API_KEY: ${AI_GATEWAY_API_KEY:-}
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    environment: *api-env
+    ports: ["127.0.0.1:4210:4210"]
+    depends_on:
+      schema: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  web:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    environment:
+      API_INTERNAL_URL: http://api:4210
+      PREVIEW_ORIGIN: http://localhost:4210
+    ports: ["127.0.0.1:3210:3210"]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
