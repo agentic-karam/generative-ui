@@ -1,3 +1,4 @@
+import { waitUntil } from '@vercel/functions';
 import {
   type ChatRequest,
   dataPartSchemas,
@@ -123,9 +124,13 @@ export async function startRun(input: StartRunInput): Promise<string> {
       .set({ activeRunId: runId, updatedAt: new Date(), ...titleFromFirstMessage(thread, history) })
       .where(eq(schema.threads.id, thread.id));
 
-    void produce({ ...input, runId, history }).catch((error) => {
-      logger.error({ err: error, runId }, 'run could not be closed out');
-    });
+    // On a serverless host the invocation would end with the response; this keeps it alive until
+    // the run is recorded. On a long-running server there is no such context and it does nothing.
+    waitUntil(
+      produce({ ...input, runId, history }).catch((error) => {
+        logger.error({ err: error, runId }, 'run could not be closed out');
+      }),
+    );
     return runId;
   } catch (error) {
     await releaseThreadLock(thread.id, runId);
