@@ -7,45 +7,45 @@
 :root {
   color-scheme: light dark;
 
-  --paper: light-dark(oklch(98.3% 0.004 75), oklch(15.5% 0.014 285));
-  --background: light-dark(oklch(100% 0 0 / 0.38), oklch(100% 0 0 / 0.045));
-  --foreground: light-dark(oklch(14.1% 0.005 285.8), oklch(96% 0.004 285));
-  --card: light-dark(oklch(100% 0 0 / 0.55), oklch(100% 0 0 / 0.065));
-  --card-hover: light-dark(oklch(100% 0 0 / 0.82), oklch(100% 0 0 / 0.12));
-  --muted: light-dark(oklch(45% 0.03 285 / 0.07), oklch(100% 0 0 / 0.07));
-  --muted-foreground: light-dark(oklch(48% 0.016 285.9), oklch(74% 0.014 285));
-  --border: light-dark(oklch(35% 0.03 285 / 0.11), oklch(100% 0 0 / 0.1));
-  --border-faint: light-dark(oklch(35% 0.03 285 / 0.07), oklch(100% 0 0 / 0.06));
-  --border-strong: light-dark(oklch(35% 0.03 285 / 0.2), oklch(100% 0 0 / 0.2));
-  --primary: light-dark(oklch(21% 0.006 285.9), oklch(95% 0.004 285));
-  --primary-foreground: light-dark(oklch(98.5% 0 0), oklch(17% 0.01 285));
-  --brand: light-dark(oklch(52% 0.21 277), oklch(70% 0.16 277));
-  --brand-foreground: light-dark(oklch(99% 0 0), oklch(15% 0.02 277));
-  --brand-soft: light-dark(oklch(52% 0.21 277 / 0.1), oklch(70% 0.16 277 / 0.16));
-  --ring: light-dark(oklch(76.5% 0.1 283.7), oklch(62% 0.13 283));
+  --paper: light-dark(oklch(98.3% 0.004 75), oklch(14% 0.003 260));
+  --background: light-dark(oklch(100% 0 0 / 0.38), oklch(84% 0.004 260 / 0.06));
+  --foreground: light-dark(oklch(14.1% 0.005 285.8), oklch(96% 0.002 260));
+  --card: light-dark(oklch(100% 0 0 / 0.55), oklch(86% 0.004 260 / 0.085));
+  --card-hover: light-dark(oklch(100% 0 0 / 0.82), oklch(86% 0.004 260 / 0.15));
+  --muted: light-dark(oklch(45% 0.03 285 / 0.07), oklch(86% 0.004 260 / 0.08));
+  --muted-foreground: light-dark(oklch(48% 0.016 285.9), oklch(76% 0.002 260));
+  --border: light-dark(oklch(35% 0.03 285 / 0.11), oklch(86% 0.004 260 / 0.13));
+  --border-faint: light-dark(oklch(35% 0.03 285 / 0.07), oklch(86% 0.004 260 / 0.08));
+  --border-strong: light-dark(oklch(35% 0.03 285 / 0.2), oklch(86% 0.004 260 / 0.24));
+  --primary: light-dark(oklch(21% 0.006 285.9), oklch(95% 0.002 260));
+  --primary-foreground: light-dark(oklch(98.5% 0 0), oklch(17% 0.003 260));
+  --brand: light-dark(oklch(52% 0.21 277), oklch(93% 0.004 260));
+  --brand-foreground: light-dark(oklch(99% 0 0), oklch(16% 0.004 260));
+  --brand-soft: light-dark(oklch(52% 0.21 277 / 0.1), oklch(93% 0.004 260 / 0.14));
+  --ring: light-dark(oklch(76.5% 0.1 283.7), oklch(70% 0.004 260));
   --destructive: light-dark(oklch(57.7% 0.245 27.3), oklch(70% 0.19 25));
   --success: light-dark(oklch(60% 0.14 155), oklch(74% 0.15 155));
   --warning: light-dark(oklch(70% 0.15 70), oklch(80% 0.14 75));
-  --sidebar-accent: light-dark(oklch(100% 0 0 / 0.62), oklch(100% 0 0 / 0.1));
+  --sidebar-accent: light-dark(oklch(100% 0 0 / 0.62), oklch(86% 0.004 260 / 0.12));
   --scrim: light-dark(oklch(0% 0 0 / 0.3), oklch(0% 0 0 / 0.55));
   --tooltip: light-dark(oklch(21% 0.01 285 / 0.78), oklch(32% 0.015 285 / 0.85));
   --tooltip-foreground: oklch(98.5% 0 0);
 
   /* Glass: the lit edge, the dense fill for floating surfaces, and the tint shadows fall in. */
-  --glass-edge: light-dark(oklch(100% 0 0 / 0.75), oklch(100% 0 0 / 0.13));
-  --glass-highlight: light-dark(oklch(100% 0 0 / 0.8), oklch(100% 0 0 / 0.08));
-  --glass-strong: light-dark(oklch(100% 0 0 / 0.8), oklch(21% 0.016 285 / 0.8));
-  --shadow-tint: light-dark(oklch(35% 0.08 285 / 0.18), oklch(0% 0 0 / 0.5));
-  --shadow-tint-soft: light-dark(oklch(35% 0.08 285 / 0.07), oklch(0% 0 0 / 0.25));
-  --shadow-tint-deep: light-dark(oklch(30% 0.08 285 / 0.32), oklch(0% 0 0 / 0.7));
+  --glass-edge: light-dark(oklch(100% 0 0 / 0.75), oklch(92% 0.004 260 / 0.17));
+  --glass-highlight: light-dark(oklch(100% 0 0 / 0.8), oklch(100% 0 0 / 0.1));
+  --glass-strong: light-dark(oklch(100% 0 0 / 0.8), oklch(21% 0.003 260 / 0.8));
+  --shadow-tint: light-dark(oklch(35% 0.08 285 / 0.18), oklch(0% 0 0 / 0.55));
+  --shadow-tint-soft: light-dark(oklch(35% 0.08 285 / 0.07), oklch(0% 0 0 / 0.3));
+  --shadow-tint-deep: light-dark(oklch(30% 0.08 285 / 0.32), oklch(0% 0 0 / 0.75));
   --glass-blur: 22px;
   --glass-blur-strong: 28px;
 
-  /* The four washes behind the glass. */
-  --wash-indigo: light-dark(oklch(80% 0.13 277 / 0.7), oklch(42% 0.19 277 / 0.6));
-  --wash-peach: light-dark(oklch(86% 0.11 50 / 0.75), oklch(45% 0.13 45 / 0.42));
-  --wash-teal: light-dark(oklch(86% 0.1 195 / 0.65), oklch(42% 0.1 200 / 0.45));
-  --wash-pink: light-dark(oklch(88% 0.09 340 / 0.55), oklch(40% 0.14 335 / 0.38));
+  /* The washes behind the glass. Dark is a single silver glow from the top, so its lower two are off. */
+  --wash-top-left: light-dark(oklch(80% 0.13 277 / 0.7), oklch(97% 0.004 260 / 0.24));
+  --wash-top-right: light-dark(oklch(86% 0.11 50 / 0.75), oklch(85% 0.006 260 / 0.12));
+  --wash-bottom: light-dark(oklch(86% 0.1 195 / 0.65), transparent);
+  --wash-bottom-left: light-dark(oklch(88% 0.09 340 / 0.55), transparent);
 
   /* One colour per stream event group in the inspector. */
   --event-lifecycle: light-dark(oklch(14% 0.005 285 / 0.4), oklch(96% 0.004 285 / 0.45));

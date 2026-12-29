@@ -40,10 +40,10 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(46rem 34rem at 4% -4%, var(--wash-indigo), transparent 70%),
-      radial-gradient(40rem 32rem at 102% 8%, var(--wash-peach), transparent 70%),
-      radial-gradient(50rem 34rem at 58% 110%, var(--wash-teal), transparent 70%),
-      radial-gradient(34rem 28rem at -4% 96%, var(--wash-pink), transparent 70%);
+      radial-gradient(46rem 34rem at 4% -4%, var(--wash-top-left), transparent 70%),
+      radial-gradient(40rem 32rem at 102% 8%, var(--wash-top-right), transparent 70%),
+      radial-gradient(50rem 34rem at 58% 110%, var(--wash-bottom), transparent 70%),
+      radial-gradient(34rem 28rem at -4% 96%, var(--wash-bottom-left), transparent 70%);
   }
 
   :focus-visible {
