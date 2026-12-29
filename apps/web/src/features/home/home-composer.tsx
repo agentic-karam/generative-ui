@@ -41,6 +41,7 @@ export function HomeComposer({ orgSlug }: { orgSlug: string }) {
         onMode={setMode}
         onSend={create}
         autoFocus
+        draftKey="home"
         className="rounded-xl p-2.5"
       />
       {error && (

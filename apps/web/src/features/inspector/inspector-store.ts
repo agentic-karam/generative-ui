@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import { createIdbStorage, registerLocalData } from '@/lib/local-data';
 import type { RunSource, RunStatus, StreamEvent, StreamOp, WorkerInbound, WorkerOutbound } from './types';
 
 export type InspectorRun = {
@@ -13,9 +15,30 @@ export type InspectorRun = {
 };
 
 type State = { runs: InspectorRun[]; version: number };
+type Saved = { runs: InspectorRun[] };
+
+const MAX_RUNS = 20;
+const MAX_SAVED_RUNS = 10;
 
 /** State only: the actions below live outside it because they also drive the worker and the frame queue. */
-export const useInspectorStore = create<State>(() => ({ runs: [], version: 0 }));
+export const useInspectorStore = create<State>()(
+  persist((): State => ({ runs: [], version: 0 }), {
+    name: 'inspector',
+    version: 1,
+    // Trap: this store changes every frame while a run streams. Only finished runs are kept,
+    // and the storage debounces, so persistence costs one clone after the stream goes quiet.
+    storage: createIdbStorage<Saved>('inspector', { writeDelayMs: 1500 }),
+    partialize: (state): Saved => ({
+      runs: state.runs.filter((run) => run.status !== 'streaming').slice(-MAX_SAVED_RUNS),
+    }),
+    merge: (saved, current) => {
+      const live = new Set(current.runs.map((run) => run.id));
+      const restored = ((saved as Saved | undefined)?.runs ?? []).filter((run) => !live.has(run.id));
+      return { runs: [...restored, ...current.runs].slice(-MAX_RUNS), version: current.version + 1 };
+    },
+    skipHydration: typeof window === 'undefined',
+  }),
+);
 let worker: Worker | null = null;
 let frame: number | null = null;
 const queue: WorkerOutbound[] = [];
@@ -65,8 +88,6 @@ function send(message: WorkerInbound, transfer: Transferable[] = []) {
   worker.postMessage(message, transfer);
 }
 
-const MAX_RUNS = 20;
-
 function addRun(id: string, label: string, source: RunSource) {
   const run: InspectorRun = {
     id,
@@ -81,6 +102,8 @@ function addRun(id: string, label: string, source: RunSource) {
   const { runs } = useInspectorStore.getState();
   emit([...runs.filter((candidate) => candidate.id !== id), run].slice(-MAX_RUNS));
 }
+
+registerLocalData(() => emit([]));
 
 export const inspectorStore = {
   /** Reads one branch of a tee'd response body and feeds the worker; the other branch goes to useChat untouched. */

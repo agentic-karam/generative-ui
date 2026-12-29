@@ -50,6 +50,7 @@ export function ChatPanel({ threadId, initialMessages, resume }: Props) {
             onMode={chat.setMode}
             onSend={send}
             onStop={chat.stop}
+            draftKey={`thread:${threadId}`}
           />
         </div>
       )}

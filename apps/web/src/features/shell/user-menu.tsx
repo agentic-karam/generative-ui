@@ -7,12 +7,15 @@ import { Menu } from '@/components/ui/menu';
 import { MenuItem } from '@/components/ui/menu-item';
 import { ThemeSwitch } from '@/features/theme';
 import { api } from '@/lib/api/client';
+import { purgeLocalData } from '@/lib/local-data';
 
 export function UserMenu({ user }: { user: User }) {
   const router = useRouter();
 
   async function signOut() {
     await api('/auth/logout', { method: 'POST' });
+    // Drafts and inspector history belong to the person who just left this device.
+    await purgeLocalData();
     router.replace('/login');
   }
 

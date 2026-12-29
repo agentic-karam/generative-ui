@@ -12,6 +12,7 @@ import { SendButton } from './send-button';
 import { useAttachments } from './use-attachments';
 import { useComposerEditor } from './use-composer-editor';
 import { useDictation } from './use-dictation';
+import { useDraft } from './use-draft';
 
 type Props = {
   placeholder: string;
@@ -22,12 +23,15 @@ type Props = {
   onStop?: () => void;
   autoFocus?: boolean;
   className?: string;
+  /** Names where this composer's unsent draft is kept on the device; without it nothing is saved. */
+  draftKey?: string;
 };
 
-export function Composer({ placeholder, busy, mode, onMode, onSend, onStop, autoFocus, className }: Props) {
+export function Composer({ placeholder, busy, mode, onMode, onSend, onStop, autoFocus, className, draftKey }: Props) {
   const picker = useRef<HTMLInputElement>(null);
   const attachments = useAttachments();
   const editor = useComposerEditor({ placeholder, autoFocus, onSubmit: send });
+  useDraft({ draftKey, editor, files: attachments.files, restoreFiles: attachments.restore });
   const dictation = useDictation((text) => editor?.chain().focus().insertContent(`${text} `).run());
   const canSend = Boolean(editor && !editor.isEmpty) || attachments.files.length > 0;
 

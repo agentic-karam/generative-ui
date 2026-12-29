@@ -183,6 +183,37 @@ inline nodes like file mentions. Formatting marks are disabled and the value is 
 - While a run is live the send button stops it when the input is empty and queues the message
   otherwise.
 
+## What is kept on the device
+
+Server data is never cached in the browser. Threads, messages, files and versions are fetched on
+the server and painted once; a stale copy shown first and then swapped would move under the
+reader, and the fetch it saves is fast.
+
+IndexedDB holds only what has no server copy, so there is nothing to swap:
+
+| Data | Store | Why |
+| --- | --- | --- |
+| Unsent composer text and images, per thread and for the home prompt | `features/composer/draft-store.ts` | A reload or a closed tab loses nothing |
+| The last ten finished stream inspector runs | `features/inspector/inspector-store.ts` | Live captures survive a reload |
+
+Both are Zustand stores using `persist` with the adapter in `lib/local-data/idb-storage.ts`:
+
+```ts
+storage: createIdbStorage<Saved>('inspector', { writeDelayMs: 1500 }),
+partialize: (state) => ({
+  runs: state.runs.filter((run) => run.status !== 'streaming').slice(-MAX_SAVED_RUNS),
+}),
+```
+
+The adapter stores objects by structured clone instead of JSON strings, and debounces writes. The
+inspector store changes every animation frame while a run streams; with a debounce and only
+finished runs kept, persistence costs one clone after the stream goes quiet. Each store has its
+own database, because a second object store added to an existing database at the same version is
+never created.
+
+Everything registers a purge in `lib/local-data/registry.ts`, and signing out runs them all, so
+drafts and captured runs do not stay behind for the next person on the device.
+
 ## The preview panel and the bridge
 
 `features/preview/preview-store.ts` is a small external store, one per open app. The chat

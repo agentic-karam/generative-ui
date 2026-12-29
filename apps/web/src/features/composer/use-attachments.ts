@@ -1,7 +1,7 @@
 'use client';
 
 import type { FileUIPart } from 'ai';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 const MAX_FILES = 3;
 const MAX_BYTES = 600_000;
@@ -38,8 +38,11 @@ export function useAttachments() {
     setFiles((current) => [...current, ...parts].slice(0, MAX_FILES));
   }
 
+  const restore = useCallback((saved: FileUIPart[]) => setFiles(saved.slice(0, MAX_FILES)), []);
+
   return {
     files,
+    restore,
     error,
     add,
     remove: (index: number) => setFiles((current) => current.filter((_, i) => i !== index)),
