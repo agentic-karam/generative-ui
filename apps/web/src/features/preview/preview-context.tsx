@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, type ReactNode, use, useEffect, useState, useSyncExternalStore } from 'react';
+import { createContext, type ReactNode, use, useEffect, useState } from 'react';
+import { useStore } from 'zustand';
 import { createPreviewStore, type PreviewState, type PreviewStore } from './preview-store';
 
 type Value = { store: PreviewStore; src: string };
@@ -27,12 +28,7 @@ export function usePreviewSrc(): string {
 }
 
 export function usePreview<T>(select: (state: PreviewState) => T): T {
-  const { store } = usePreviewValue();
-  return useSyncExternalStore(
-    store.subscribe,
-    () => select(store.getState()),
-    () => select(store.getState()),
-  );
+  return useStore(usePreviewValue().store.state, select);
 }
 
 function usePreviewValue(): Value {

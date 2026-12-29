@@ -156,8 +156,8 @@ bytes.
    ```
 
 5. `inspector-store.ts` queues batches and applies them once per animation frame. Rows are
-   patched in place and a `version` counter changes; `useSyncExternalStore` re-renders on the
-   counter. The list is virtualised, so only rows in view exist in the DOM.
+   patched in place and a `version` counter changes in a Zustand store; components re-render on
+   the counter. The list is virtualised, so only rows in view exist in the DOM.
 
 A reply of two thousand text deltas is therefore one row that grows, a few dozen small
 messages across the worker boundary, and at most one React commit per frame.

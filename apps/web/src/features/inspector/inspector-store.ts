@@ -1,3 +1,4 @@
+import { create } from 'zustand';
 import type { RunSource, RunStatus, StreamEvent, StreamOp, WorkerInbound, WorkerOutbound } from './types';
 
 export type InspectorRun = {
@@ -13,11 +14,11 @@ export type InspectorRun = {
 
 type State = { runs: InspectorRun[]; version: number };
 
-let state: State = { runs: [], version: 0 };
+/** State only: the actions below live outside it because they also drive the worker and the frame queue. */
+export const useInspectorStore = create<State>(() => ({ runs: [], version: 0 }));
 let worker: Worker | null = null;
 let frame: number | null = null;
 const queue: WorkerOutbound[] = [];
-const listeners = new Set<() => void>();
 
 /** Rows are patched in place and `version` bumps, so a 5,000-row list is never copied per frame. */
 function applyOps(run: InspectorRun, ops: StreamOp[]) {
@@ -36,7 +37,7 @@ function applyOps(run: InspectorRun, ops: StreamOp[]) {
 function drain() {
   frame = null;
   for (const message of queue.splice(0)) {
-    const run = state.runs.find((candidate) => candidate.id === message.runId);
+    const run = useInspectorStore.getState().runs.find((candidate) => candidate.id === message.runId);
     if (!run) continue;
     if (message.type === 'patch') {
       applyOps(run, message.ops);
@@ -49,9 +50,8 @@ function drain() {
   emit();
 }
 
-function emit() {
-  state = { runs: state.runs, version: state.version + 1 };
-  for (const listener of listeners) listener();
+function emit(runs?: InspectorRun[]) {
+  useInspectorStore.setState((state) => ({ runs: runs ?? state.runs, version: state.version + 1 }));
 }
 
 function send(message: WorkerInbound, transfer: Transferable[] = []) {
@@ -78,16 +78,11 @@ function addRun(id: string, label: string, source: RunSource) {
     bytes: 0,
     chunks: 0,
   };
-  state.runs = [...state.runs.filter((candidate) => candidate.id !== id), run].slice(-MAX_RUNS);
-  emit();
+  const { runs } = useInspectorStore.getState();
+  emit([...runs.filter((candidate) => candidate.id !== id), run].slice(-MAX_RUNS));
 }
 
 export const inspectorStore = {
-  getState: () => state,
-  subscribe(listener: () => void) {
-    listeners.add(listener);
-    return () => listeners.delete(listener);
-  },
   /** Reads one branch of a tee'd response body and feeds the worker; the other branch goes to useChat untouched. */
   async recordStream(id: string, label: string, source: RunSource, body: ReadableStream<Uint8Array>) {
     addRun(id, label, source);
@@ -110,8 +105,5 @@ export const inspectorStore = {
     addRun(id, label, 'recorded');
     send({ type: 'load', runId: id, chunks });
   },
-  clear() {
-    state.runs = [];
-    emit();
-  },
+  clear: () => emit([]),
 };

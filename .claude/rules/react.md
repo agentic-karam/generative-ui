@@ -25,7 +25,7 @@ paths:
 ## Streaming UI
 
 - Never call `setState` once per chunk. `useChat` already batches; for your own stream readers, buffer and flush once per animation frame.
-- High-frequency state (the stream inspector's event log, preview status, token counters) lives in an external store read with `useSyncExternalStore` and a narrow selector, so one chunk re-renders one leaf.
+- High-frequency state (the stream inspector's event log, preview status, token counters) lives in a Zustand store read through a narrow selector, so one chunk re-renders one leaf.
 - Render message parts by `part.type` with an exhaustive `switch`; an unknown type renders nothing and is logged, it never throws.
 - A message that is still streaming is rendered by a leaf that subscribes to it alone. Finished messages must not re-render when a new chunk arrives: check with the React profiler before and after.
 - Keep the scroll pinned to the bottom only while the reader is already there.
