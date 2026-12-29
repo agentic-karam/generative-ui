@@ -7,7 +7,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "esbuild src/server.ts src/db/migrate.ts --bundle --platform=node --format=esm --target=node24 --packages=external --alias:@zuesly/contracts=../../packages/contracts/src/index.ts --outdir=dist --sourcemap",
     "start": "node dist/server.js",
-    "vercel-build": "tsx src/db/migrate.ts",
+    "vercel-build": "tsx src/db/migrate.ts && esbuild src/index.ts --bundle --platform=node --format=esm --target=node24 --packages=external --alias:@zuesly/contracts=../../packages/contracts/src/index.ts --outdir=dist",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
